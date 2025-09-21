@@ -1,0 +1,600 @@
+@import "tailwindcss";
+@import "../styles/theme/electric-theme.css";
+@import "../styles/components/electric-ui.css";
+@import "../styles/components/data-center.css";
+@import "../styles/components/industrial.css";
+@import "../styles/utilities/layout.css";
+@import "../styles/utilities/interactions.css";
+
+/* 基础样式 - 使用CSS变量 */
+html {
+  color-scheme: dark;
+  /* 默认使用 16px，紧凑模式时再缩小 */
+  font-size: 16px;
+}
+
+/* 紧凑模式：由 ThemeProvider 控制 html.compact 类 */
+html.compact {
+  font-size: 13.6px;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(circle at 20% 80%, color-mix(in srgb, var(--color-electric-blue) 8%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--color-electric-green) 8%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, color-mix(in srgb, var(--color-electric-purple) 8%, transparent) 0%, transparent 50%),
+    linear-gradient(135deg, color-mix(in srgb, var(--color-electric-blue) 2%, transparent) 0%, color-mix(in srgb, var(--color-electric-green) 2%, transparent) 100%);
+  background-attachment: fixed;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* 滚动条样式 - 使用CSS变量 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--color-background-secondary) 30%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--color-electric-blue) 60%, transparent) 0%, 
+    color-mix(in srgb, var(--color-electric-green) 60%, transparent) 100%);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-normal);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--color-electric-blue) 80%, transparent) 0%, 
+    color-mix(in srgb, var(--color-electric-green) 80%, transparent) 100%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-electric-blue) 40%, transparent);
+}
+
+/* Firefox 滚动条样式 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-electric-blue) 60%, transparent) color-mix(in srgb, var(--color-background-secondary) 30%, transparent);
+}
+
+/* 侧边栏滚动条特殊样式 */
+.scrollbar-electric::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-electric::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--color-background-secondary) 20%, transparent);
+  border-radius: var(--radius-sm);
+  margin: 4px 0;
+}
+
+.scrollbar-electric::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--color-electric-blue) 40%, transparent) 0%, 
+    color-mix(in srgb, var(--color-electric-green) 40%, transparent) 100%);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.scrollbar-electric::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, 
+    color-mix(in srgb, var(--color-electric-blue) 70%, transparent) 0%, 
+    color-mix(in srgb, var(--color-electric-green) 70%, transparent) 100%);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--color-electric-blue) 30%, transparent);
+}
+
+.scrollbar-electric::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* 选择文本样式 - 使用CSS变量 */
+::selection {
+  background: color-mix(in srgb, var(--color-status-info) 30%, transparent);
+  color: var(--color-background-tertiary);
+}
+
+/* ==========================================
+   Tailwind CSS 4 兼容的组件类系统
+   ========================================== */
+
+@layer components {
+  /* 页面容器 - 使用CSS变量 */
+  .page-container {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(circle at 20% 80%, color-mix(in srgb, var(--color-electric-blue) 8%, transparent) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--color-electric-green) 8%, transparent) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, color-mix(in srgb, var(--color-electric-purple) 8%, transparent) 0%, transparent 50%);
+  }
+
+  .page-wrapper {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(circle at 20% 80%, color-mix(in srgb, var(--color-electric-blue) 8%, transparent) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--color-electric-green) 8%, transparent) 0%, transparent 50%);
+  }
+
+  .page-content {
+    flex: 1;
+    overflow: hidden;
+    padding: var(--spacing-lg);
+    max-width: 120rem;
+    margin: 0 auto;
+  }
+
+  .page-section {
+    margin-bottom: var(--spacing-2xl);
+  }
+
+  /* 电力工业级按钮系统 - 基于CSS变量 */
+  .btn-electric {
+    background: linear-gradient(135deg, var(--color-electric-blue) 0%, var(--color-electric-cyan) 100%);
+    color: var(--color-background);
+    font-weight: 600;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    border: none;
+    transition: var(--transition-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-electric-md), 0 0 20px color-mix(in srgb, var(--color-electric-blue) 20%, transparent);
+  }
+
+  .btn-electric:hover {
+    background: linear-gradient(135deg, var(--color-electric-cyan) 0%, var(--color-electric-green) 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-electric-lg), 0 0 30px color-mix(in srgb, var(--color-electric-blue) 30%, transparent);
+  }
+
+  .btn-ghost-electric {
+    border: 2px solid var(--color-electric-blue);
+    color: var(--color-electric-blue);
+    background: transparent;
+    backdrop-filter: blur(8px);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    transition: var(--transition-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .btn-ghost-electric:hover {
+    background: linear-gradient(135deg, var(--color-electric-blue) 0%, var(--color-electric-cyan) 100%);
+    color: var(--color-background);
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px color-mix(in srgb, var(--color-electric-blue) 40%, transparent);
+  }
+
+  .btn-outline {
+    border: 2px solid var(--color-border-light);
+    color: var(--color-foreground);
+    background: color-mix(in srgb, var(--color-background-card) 80%, transparent);
+    backdrop-filter: blur(8px);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    transition: var(--transition-normal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-electric-blue);
+    color: var(--color-electric-blue);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--color-electric-blue) 20%, transparent);
+  }
+
+  /* 按钮尺寸变体 */
+  .button-sm {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    min-height: 2rem;
+  }
+
+  .button-md {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
+    min-height: 2.5rem;
+  }
+
+  .button-lg {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: var(--font-size-lg);
+    min-height: 3rem;
+  }
+
+  /* 专业工业级卡片系统 */
+  .card-electric {
+    background: color-mix(in srgb, var(--color-background-card) 80%, transparent);
+    backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, var(--color-electric-blue) 20%, transparent);
+    border-radius: var(--radius-xl);
+    transition: var(--transition-bounce);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-electric:hover {
+    border-color: color-mix(in srgb, var(--color-electric-blue) 40%, transparent);
+    box-shadow: var(--shadow-electric-md), var(--shadow-card);
+    transform: translateY(-4px);
+  }
+
+  .card-content-standard {
+    padding: var(--spacing-xl);
+  }
+
+  .card-header-standard {
+    padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg) var(--spacing-xl);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* 数据中心专业样式 */
+  .data-center-card {
+    background: linear-gradient(135deg, 
+      color-mix(in srgb, var(--color-background) 95%, var(--color-electric-blue) 5%) 0%, 
+      color-mix(in srgb, var(--color-background-card) 95%, var(--color-electric-cyan) 5%) 100%);
+    border: 2px solid color-mix(in srgb, var(--color-electric-blue) 30%, transparent);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-card), inset 0 1px 0 color-mix(in srgb, white 10%, transparent);
+    transition: var(--transition-bounce);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .data-center-card:hover {
+    border-color: color-mix(in srgb, var(--color-electric-blue) 60%, transparent);
+    box-shadow: var(--shadow-electric-lg), var(--shadow-card), inset 0 1px 0 color-mix(in srgb, white 15%, transparent);
+    transform: translateY(-8px);
+  }
+
+  .data-center-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-electric-blue), transparent);
+    opacity: 0.6;
+  }
+
+  /* 表单控件 - 使用CSS变量 */
+  .form-input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-background-secondary);
+    color: var(--color-foreground);
+    transition: var(--transition-normal);
+    font-size: var(--font-size-base);
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--color-electric-blue);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-electric-blue) 20%, transparent);
+  }
+
+  .form-input::placeholder {
+    color: var(--color-foreground-muted);
+  }
+
+  .form-checkbox {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--color-electric-blue);
+    border-radius: var(--radius-sm);
+  }
+
+  .select-base {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--color-background-secondary);
+    color: var(--color-foreground);
+    transition: var(--transition-normal);
+    font-size: var(--font-size-base);
+  }
+
+  .select-base:focus {
+    outline: none;
+    border-color: var(--color-electric-blue);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-electric-blue) 20%, transparent);
+  }
+
+  /* 徽章系统 - 使用CSS变量 */
+  .badge-electric {
+    background: linear-gradient(135deg, var(--color-electric-blue), var(--color-electric-cyan));
+    color: var(--color-background);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .badge-success {
+    background: color-mix(in srgb, var(--color-status-success) 20%, transparent);
+    color: var(--color-status-success);
+    border: 1px solid color-mix(in srgb, var(--color-status-success) 30%, transparent);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .badge-warning {
+    background: color-mix(in srgb, var(--color-status-warning) 20%, transparent);
+    color: var(--color-status-warning);
+    border: 1px solid color-mix(in srgb, var(--color-status-warning) 30%, transparent);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .badge-neutral {
+    background: color-mix(in srgb, var(--color-foreground-muted) 20%, transparent);
+    color: var(--color-foreground-muted);
+    border: 1px solid color-mix(in srgb, var(--color-foreground-muted) 30%, transparent);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  /* 高级工业效果 */
+  .electric-gradient {
+    background: linear-gradient(135deg, var(--color-electric-blue), var(--color-electric-cyan), var(--color-electric-green));
+  }
+
+  .electric-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .electric-glow:hover {
+    box-shadow: var(--shadow-electric-lg);
+  }
+
+  .interactive-hover {
+    transition: var(--transition-bounce);
+  }
+
+  .interactive-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-electric-md);
+  }
+
+  .transition-slow {
+    transition: var(--transition-slow);
+  }
+
+  /* 进度条系统 */
+  .progress-container {
+    width: 100%;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .progress-bar {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: var(--transition-normal);
+  }
+
+  .progress-electric {
+    background: linear-gradient(90deg, var(--color-electric-blue), var(--color-electric-cyan));
+  }
+
+  /* 工具类组合 */
+  .flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .flex-start {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .flex-end {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .responsive-flex-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 48rem) {
+    .responsive-flex-col {
+      flex-direction: row;
+    }
+  }
+
+  /* 网格系统 */
+  .card-grid {
+    display: grid;
+    gap: var(--spacing-xl);
+  }
+
+  .card-grid-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .card-grid-2 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  @media (min-width: 48rem) {
+    .card-grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .card-grid-3 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  @media (min-width: 48rem) {
+    .card-grid-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .card-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .card-grid-4 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  @media (min-width: 40rem) {
+    .card-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .card-grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* 动画效果 */
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 字体大小系统 */
+  .text-heading-1 {
+    font-size: var(--font-size-4xl);
+    font-weight: 700;
+    color: var(--color-foreground);
+    line-height: 1.2;
+  }
+
+  .text-heading-2 {
+    font-size: var(--font-size-3xl);
+    font-weight: 600;
+    color: var(--color-foreground);
+    line-height: 1.2;
+  }
+
+  .text-heading-3 {
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    color: var(--color-foreground);
+    line-height: 1.3;
+  }
+
+  .text-heading-4 {
+    font-size: var(--font-size-xl);
+    font-weight: 500;
+    color: var(--color-foreground);
+    line-height: 1.3;
+  }
+
+  .text-body {
+    font-size: var(--font-size-base);
+    color: var(--color-foreground);
+    line-height: 1.5;
+  }
+
+  .text-body-small {
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground-secondary);
+    line-height: 1.4;
+  }
+
+  .text-caption {
+    font-size: var(--font-size-xs);
+    color: var(--color-foreground-muted);
+    line-height: 1.3;
+  }
+
+  /* 输入尺寸变体 */
+  .input-lg {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: var(--font-size-lg);
+    min-height: 3rem;
+  }
+
+  /* 间距工具类 */
+  .p-spacing-xs { padding: var(--spacing-xs); }
+  .p-spacing-sm { padding: var(--spacing-sm); }
+  .p-spacing-md { padding: var(--spacing-md); }
+  .p-spacing-lg { padding: var(--spacing-lg); }
+  .p-spacing-xl { padding: var(--spacing-xl); }
+
+  .nav-item-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+  }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-lg);
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "auth-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "schema:generate": "npx @better-auth/cli generate",
+    "drizzle:generate": "drizzle-kit generate",
+    "drizzle:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.12.0",
+    "better-auth": "^1.3.4",
+    "dotenv": "^16.4.5",
+    "drizzle-orm": "^0.31.2",
+    "hono": "^4.5.7",
+    "mysql2": "^3.11.3"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.20.17",
+    "tsx": "^4.19.1",
+    "typescript": "^5.5.4"
+  }
+}
+

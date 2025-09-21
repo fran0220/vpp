@@ -1,0 +1,272 @@
+/* 字体工具类 */
+
+/* 字体大小 */
+
+@layer components {
+  .text-xs { font-size: 0.75rem; }      /* 12px */
+  .text-sm { font-size: 0.875rem; }      /* 14px */
+  .text-base { font-size: 1rem; }  /* 16px */
+  .text-lg { font-size: 1.125rem; }      /* 18px */
+  .text-xl { font-size: 1.25rem; }      /* 20px */
+  .text-2xl { font-size: 1.5rem; }    /* 24px */
+  .text-3xl { font-size: 1.875rem; }    /* 30px */
+  .text-4xl { font-size: 2.25rem; }    /* 36px */
+  .text-5xl { font-size: 3rem; }    /* 48px */
+
+/* 字重 */
+  .font-light { font-weight: 300; }       /* 300 */
+  .font-normal { font-weight: 400; }     /* 400 */
+  .font-medium { font-weight: 500; }     /* 500 */
+  .font-semibold { font-weight: 600; } /* 600 */
+  .font-bold { font-weight: 700; }         /* 700 */
+
+/* 行高 */
+  .leading-tight { line-height: 1.25; }     /* 1.25 */
+  .leading-normal { line-height: 1.5; }   /* 1.5 */
+  .leading-relaxed { line-height: 1.75; } /* 1.75 */
+
+/* 字体族 */
+  .font-sans { font-family: ui-sans-serif, system-ui, sans-serif; }
+  .font-mono { font-family: ui-monospace, 'Courier New', monospace; }
+
+/* 文字颜色 */
+  .text-primary { @apply text-foreground; }
+  .text-secondary { @apply text-foreground-secondary; }
+  .text-muted { @apply text-foreground-muted; }
+  .text-electric { @apply text-electric-blue; }
+  .text-success { @apply text-status-success; }
+  .text-warning { @apply text-status-warning; }
+  .text-error { @apply text-status-error; }
+  .text-info { @apply text-status-info; }
+
+/* 标题样式 */
+  .heading-1 {
+    @apply text-4xl font-bold leading-tight text-foreground;
+  }
+
+  .heading-2 {
+    @apply text-3xl font-bold leading-tight text-foreground;
+  }
+
+  .heading-3 {
+    @apply text-2xl font-semibold leading-tight text-foreground;
+  }
+
+  .heading-4 {
+    @apply text-xl font-semibold leading-tight text-foreground;
+  }
+
+  .heading-5 {
+    @apply text-lg font-medium leading-tight text-foreground;
+  }
+
+  .heading-6 {
+    @apply text-base font-medium leading-tight text-foreground;
+  }
+
+/* 渐变文字 */
+  .text-gradient-electric {
+    @apply bg-gradient-to-r from-electric-blue to-electric-cyan bg-clip-text text-transparent;
+  }
+
+  .text-gradient-power {
+    @apply bg-gradient-to-r from-electric-green to-electric-cyan bg-clip-text text-transparent;
+  }
+
+  .text-gradient-danger {
+    @apply bg-gradient-to-r from-electric-red to-electric-orange bg-clip-text text-transparent;
+  }
+
+  .text-gradient-rainbow {
+    @apply bg-gradient-to-r from-electric-blue via-electric-purple to-electric-green bg-clip-text text-transparent;
+  }
+
+/* 正文样式 */
+  .body-large {
+    @apply text-lg leading-relaxed text-foreground;
+  }
+
+  .body-normal {
+    @apply text-base leading-normal text-foreground;
+  }
+
+  .body-small {
+    @apply text-sm leading-normal text-foreground-secondary;
+  }
+
+  .body-xs {
+    @apply text-xs leading-normal text-foreground-muted;
+  }
+
+/* 标签样式 */
+  .label-large {
+    @apply text-sm font-medium text-foreground;
+  }
+
+  .label-normal {
+    @apply text-sm font-normal text-foreground;
+  }
+
+  .label-small {
+    @apply text-xs font-medium text-foreground-secondary;
+  }
+
+/* 代码样式 */
+  .code-inline {
+    @apply font-mono text-sm bg-background-tertiary px-1.5 py-0.5 rounded text-electric-cyan;
+  }
+
+  .code-block {
+    @apply font-mono text-sm bg-background-tertiary p-4 rounded-lg text-foreground border border-border;
+  }
+
+/* 链接样式 */
+  .link-primary {
+    @apply text-electric-blue hover:text-electric-cyan underline-offset-4 hover:underline transition-colors;
+  }
+
+  .link-secondary {
+    @apply text-foreground-secondary hover:text-foreground underline-offset-4 hover:underline transition-colors;
+  }
+
+  .link-muted {
+    @apply text-foreground-muted hover:text-foreground-secondary underline-offset-4 hover:underline transition-colors;
+  }
+
+/* 列表样式 */
+  .list-styled {
+    @apply space-y-2;
+  }
+
+  .list-styled li {
+    @apply relative pl-6;
+  }
+
+  .list-styled li::before {
+    content: '•';
+    @apply absolute left-0 text-electric-blue font-bold;
+  }
+
+  .list-numbered {
+    @apply space-y-2 counter-reset-item;
+  }
+
+  .list-numbered li {
+    @apply relative pl-8 counter-increment-item;
+  }
+
+  .list-numbered li::before {
+    content: counter(item) '.';
+    @apply absolute left-0 text-electric-blue font-semibold;
+  }
+
+/* 引用样式 */
+  .blockquote {
+    @apply border-l-4 border-electric-blue pl-4 italic text-foreground-secondary;
+  }
+
+/* 文本对齐 */
+  .text-left { @apply text-left; }
+  .text-center { @apply text-center; }
+  .text-right { @apply text-right; }
+  .text-justify { @apply text-justify; }
+
+/* 文本装饰 */
+  .underline { @apply underline; }
+  .line-through { @apply line-through; }
+  .no-underline { @apply no-underline; }
+
+/* 文本转换 */
+  .uppercase { @apply uppercase; }
+  .lowercase { @apply lowercase; }
+  .capitalize { @apply capitalize; }
+  .normal-case { @apply normal-case; }
+
+/* 文本溢出 */
+  .truncate { @apply truncate; }
+  .text-ellipsis { @apply text-ellipsis; }
+  .text-clip { @apply text-clip; }
+
+/* 空白处理 */
+  .whitespace-normal { @apply whitespace-normal; }
+  .whitespace-nowrap { @apply whitespace-nowrap; }
+  .whitespace-pre { @apply whitespace-pre; }
+  .whitespace-pre-line { @apply whitespace-pre-line; }
+  .whitespace-pre-wrap { @apply whitespace-pre-wrap; }
+
+/* 字间距 */
+  .tracking-tighter { @apply tracking-tighter; }
+  .tracking-tight { @apply tracking-tight; }
+  .tracking-normal { @apply tracking-normal; }
+  .tracking-wide { @apply tracking-wide; }
+  .tracking-wider { @apply tracking-wider; }
+  .tracking-widest { @apply tracking-widest; }
+
+/* 选择样式 */
+  .select-none { user-select: none; }
+  .select-text { user-select: text; }
+  .select-all { user-select: all; }
+  .select-auto { user-select: auto; }
+
+/* 响应式字体 */
+  .responsive-text-sm {
+    @apply text-sm md:text-base;
+  }
+
+  .responsive-text-base {
+    @apply text-base md:text-lg;
+  }
+
+  .responsive-text-lg {
+    @apply text-lg md:text-xl;
+  }
+
+  .responsive-text-xl {
+    @apply text-xl md:text-2xl;
+  }
+
+  .responsive-text-2xl {
+    @apply text-2xl md:text-3xl;
+  }
+
+  .responsive-text-3xl {
+    @apply text-3xl md:text-4xl;
+  }
+
+/* 移动端字体优化 */
+@media (max-width: 768px) {
+    .mobile-text-xs { @apply text-xs; }
+    .mobile-text-sm { @apply text-sm; }
+    .mobile-text-base { font-size: 1rem; }
+    .mobile-text-lg { @apply text-lg; }
+    .mobile-text-xl { @apply text-xl; }
+  
+    .heading-1 { @apply text-3xl; }
+    .heading-2 { @apply text-2xl; }
+    .heading-3 { @apply text-xl; }
+    .heading-4 { @apply text-lg; }
+    .heading-5 { font-size: 1rem; }
+    .heading-6 { @apply text-sm; }
+  }
+
+/* 高DPI屏幕字体优化 */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .high-dpi-text {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  }
+
+/* 打印样式 */
+@media print {
+    .print-text-black {
+      color: black !important;
+    }
+  
+    .print-no-gradient {
+      background: none !important;
+      color: black !important;
+    }
+  }
+
+}

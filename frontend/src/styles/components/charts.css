@@ -1,0 +1,305 @@
+/* 图表组件样式 */
+
+@layer components {
+  /* 图表容器 */
+  .chart-container {
+    @apply bg-background-card border border-border rounded-lg p-6 shadow-electric-md;
+    @apply hover:border-electric-blue/50 hover:shadow-electric-lg transition-all duration-300;
+  }
+
+  .chart-header {
+    @apply flex items-center justify-between mb-4;
+  }
+
+  .chart-title {
+    @apply text-lg font-semibold text-foreground;
+  }
+
+  .chart-subtitle {
+    @apply text-sm text-foreground-muted;
+  }
+
+  .chart-actions {
+    @apply flex items-center space-x-2;
+  }
+
+  /* 图表内容区域 */
+  .chart-content {
+    @apply relative;
+  }
+
+  .chart-wrapper {
+    @apply w-full h-full;
+  }
+
+  /* 图表加载状态 */
+  .chart-loading {
+    @apply flex items-center justify-center h-64;
+  }
+
+  .chart-loading-spinner {
+    @apply animate-spin rounded-full h-8 w-8 border-b-2 border-electric-blue;
+  }
+
+  /* 图表错误状态 */
+  .chart-error {
+    @apply flex flex-col items-center justify-center h-64 text-center;
+  }
+
+  .chart-error-icon {
+    @apply w-12 h-12 text-status-error mb-4;
+  }
+
+  .chart-error-title {
+    @apply text-lg font-medium text-foreground mb-2;
+  }
+
+  .chart-error-message {
+    @apply text-foreground-muted;
+  }
+
+  /* 图表空状态 */
+  .chart-empty {
+    @apply flex flex-col items-center justify-center h-64 text-center;
+  }
+
+  .chart-empty-icon {
+    @apply w-12 h-12 text-foreground-muted mb-4;
+  }
+
+  .chart-empty-title {
+    @apply text-lg font-medium text-foreground mb-2;
+  }
+
+  .chart-empty-message {
+    @apply text-foreground-muted;
+  }
+
+  /* 图表图例 */
+  .chart-legend {
+    @apply flex flex-wrap items-center gap-4 mt-4;
+  }
+
+  .legend-item {
+    @apply flex items-center space-x-2;
+  }
+
+  .legend-color {
+    @apply w-3 h-3 rounded-full;
+  }
+
+  .legend-label {
+    @apply text-sm text-foreground-muted;
+  }
+
+  /* 图表工具栏 */
+  .chart-toolbar {
+    @apply flex items-center justify-between p-4 border-b border-border;
+  }
+
+  .chart-toolbar-left {
+    @apply flex items-center space-x-4;
+  }
+
+  .chart-toolbar-right {
+    @apply flex items-center space-x-2;
+  }
+
+  /* 时间范围选择器 */
+  .time-range-selector {
+    @apply flex items-center space-x-2;
+  }
+
+  .time-range-button {
+    @apply px-3 py-1 text-sm font-medium rounded-md transition-colors;
+    @apply text-foreground-muted hover:text-foreground hover:bg-background-hover;
+  }
+
+  .time-range-button-active {
+    @apply text-electric-blue bg-electric-blue/10;
+  }
+
+  /* 图表指标卡片 */
+  .metric-card {
+    @apply bg-background-card border border-border rounded-lg p-4;
+    @apply hover:border-electric-blue/50 transition-all duration-300;
+  }
+
+  .metric-header {
+    @apply flex items-center justify-between mb-2;
+  }
+
+  .metric-title {
+    @apply text-sm font-medium text-foreground-muted;
+  }
+
+  .metric-trend {
+    @apply flex items-center space-x-1;
+  }
+
+  .metric-trend-up {
+    @apply text-status-success;
+  }
+
+  .metric-trend-down {
+    @apply text-status-error;
+  }
+
+  .metric-trend-neutral {
+    @apply text-foreground-muted;
+  }
+
+  .metric-value {
+    @apply text-2xl font-bold text-foreground;
+  }
+
+  .metric-change {
+    @apply text-sm;
+  }
+
+/* 实时数据指示器 */
+.realtime-indicator {
+  @apply flex items-center space-x-2;
+}
+
+.realtime-dot {
+  @apply w-2 h-2 rounded-full bg-status-success animate-pulse;
+}
+
+.realtime-text {
+  @apply text-xs text-foreground-muted;
+}
+
+/* 图表网格 */
+.chart-grid {
+  @apply grid gap-6;
+}
+
+.chart-grid-1 {
+  @apply grid-cols-1;
+}
+
+.chart-grid-2 {
+  @apply grid-cols-1 lg:grid-cols-2;
+}
+
+.chart-grid-3 {
+  @apply grid-cols-1 md:grid-cols-2 lg:grid-cols-3;
+}
+
+.chart-grid-4 {
+  @apply grid-cols-1 md:grid-cols-2 lg:grid-cols-4;
+}
+
+/* 图表响应式 */
+.chart-responsive {
+  @apply w-full h-auto;
+}
+
+.chart-mobile {
+  @apply h-48 md:h-64 lg:h-80;
+}
+
+.chart-desktop {
+  @apply h-64 lg:h-80 xl:h-96;
+}
+
+/* 图表主题色彩 */
+.chart-electric {
+  --chart-primary: var(--color-electric-blue);
+  --chart-secondary: var(--color-electric-cyan);
+  --chart-accent: var(--color-electric-green);
+}
+
+.chart-power {
+  --chart-primary: var(--color-electric-green);
+  --chart-secondary: var(--color-electric-blue);
+  --chart-accent: var(--color-electric-cyan);
+}
+
+.chart-warning {
+  --chart-primary: var(--color-status-warning);
+  --chart-secondary: var(--color-electric-orange);
+  --chart-accent: var(--color-electric-yellow);
+}
+
+.chart-danger {
+  --chart-primary: var(--color-status-error);
+  --chart-secondary: var(--color-electric-red);
+  --chart-accent: var(--color-electric-orange);
+}
+
+/* 图表动画 */
+.chart-animate-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.chart-animate-slide {
+  animation: slideUp 0.5s ease-out;
+}
+
+/* 图表工具提示 */
+.chart-tooltip {
+  @apply absolute z-50 px-3 py-2 text-xs text-foreground bg-background-card border border-border rounded shadow-lg;
+  @apply opacity-0 invisible transition-all duration-200;
+  @apply pointer-events-none;
+}
+
+.chart-tooltip-show {
+  @apply opacity-100 visible;
+}
+
+/* 图表缩放控制 */
+.chart-zoom-controls {
+  @apply absolute top-4 right-4 flex items-center space-x-2;
+}
+
+.chart-zoom-button {
+  @apply w-8 h-8 flex items-center justify-center bg-background-card border border-border rounded;
+  @apply hover:border-electric-blue hover:text-electric-blue transition-colors;
+}
+
+/* 图表全屏模式 */
+.chart-fullscreen {
+  @apply fixed inset-0 z-50 bg-background p-6;
+}
+
+.chart-fullscreen-header {
+  @apply flex items-center justify-between mb-6;
+}
+
+.chart-fullscreen-title {
+  @apply text-xl font-bold text-foreground;
+}
+
+.chart-fullscreen-close {
+  @apply w-8 h-8 flex items-center justify-center text-foreground-muted hover:text-foreground;
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+  .chart-container {
+    @apply p-4;
+  }
+  
+  .chart-header {
+    @apply flex-col items-start space-y-2;
+  }
+  
+  .chart-actions {
+    @apply w-full justify-end;
+  }
+  
+  .chart-legend {
+    @apply grid grid-cols-2 gap-2;
+  }
+  
+  .metric-card {
+    @apply p-3;
+  }
+  
+    .metric-value {
+      @apply text-xl;
+    }
+  }
+}

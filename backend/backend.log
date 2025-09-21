@@ -1,0 +1,650 @@
+INFO:     Will watch for changes in these directories: ['/Users/fan/PowerTrading/backend']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [13052] using StatReload
+✅ 配置 PostgreSQL 数据库: pgm-bp1u8g26k633n1at9o.pg.rds.aliyuncs.com:5432/powertrading
+✅ Redis 连接成功: 192.168.31.162:6379
+✅ InfluxDB 连接成功: http://192.168.31.162:8086
+2025-06-24 15:53:57,296 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2025-06-24 15:53:57,296 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-06-24 15:53:57,324 INFO sqlalchemy.engine.Engine select current_schema()
+2025-06-24 15:53:57,324 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-06-24 15:53:57,351 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2025-06-24 15:53:57,351 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-06-24 15:53:57,378 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-06-24 15:53:57,380 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,380 INFO sqlalchemy.engine.Engine [generated in 0.00009s] {'table_name': 'users', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,410 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,410 INFO sqlalchemy.engine.Engine [cached since 0.03031s ago] {'table_name': 'market_data', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,424 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,424 INFO sqlalchemy.engine.Engine [cached since 0.04458s ago] {'table_name': 'unit_status', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,439 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,439 INFO sqlalchemy.engine.Engine [cached since 0.05879s ago] {'table_name': 'trading_records', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,453 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,453 INFO sqlalchemy.engine.Engine [cached since 0.07312s ago] {'table_name': 'bidding_templates', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,467 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,467 INFO sqlalchemy.engine.Engine [cached since 0.08714s ago] {'table_name': 'bidding_strategies', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,481 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,481 INFO sqlalchemy.engine.Engine [cached since 0.1009s ago] {'table_name': 'bidding_history', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,495 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,495 INFO sqlalchemy.engine.Engine [cached since 0.1154s ago] {'table_name': 'settlement_records', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,510 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,510 INFO sqlalchemy.engine.Engine [cached since 0.1298s ago] {'table_name': 'financial_summaries', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,524 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,524 INFO sqlalchemy.engine.Engine [cached since 0.1441s ago] {'table_name': 'risk_assessments', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,538 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,538 INFO sqlalchemy.engine.Engine [cached since 0.1583s ago] {'table_name': 'risk_alerts', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,553 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,553 INFO sqlalchemy.engine.Engine [cached since 0.1729s ago] {'table_name': 'virtual_power_plants', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,568 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,568 INFO sqlalchemy.engine.Engine [cached since 0.1882s ago] {'table_name': 'power_stations', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,582 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,582 INFO sqlalchemy.engine.Engine [cached since 0.2023s ago] {'table_name': 'vpp_stations', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,597 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,597 INFO sqlalchemy.engine.Engine [cached since 0.2166s ago] {'table_name': 'station_data', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,611 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,611 INFO sqlalchemy.engine.Engine [cached since 0.2314s ago] {'table_name': 'vpp_aggregations', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,625 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,626 INFO sqlalchemy.engine.Engine [cached since 0.2456s ago] {'table_name': 'third_party_entities', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,640 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,640 INFO sqlalchemy.engine.Engine [cached since 0.2598s ago] {'table_name': 'resource_certifications', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,653 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,653 INFO sqlalchemy.engine.Engine [cached since 0.2733s ago] {'table_name': 'dynamic_rating_records', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,667 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,667 INFO sqlalchemy.engine.Engine [cached since 0.2875s ago] {'table_name': 'auxiliary_service_applications', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,682 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,682 INFO sqlalchemy.engine.Engine [cached since 0.3018s ago] {'table_name': 'maintenance_plans', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,696 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,696 INFO sqlalchemy.engine.Engine [cached since 0.3162s ago] {'table_name': 'maintenance_tasks', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,711 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,711 INFO sqlalchemy.engine.Engine [cached since 0.3307s ago] {'table_name': 'maintenance_records', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,724 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,724 INFO sqlalchemy.engine.Engine [cached since 0.3444s ago] {'table_name': 'maintenance_impacts', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,738 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = %(table_name)s AND pg_catalog.pg_class.relkind = ANY (ARRAY[%(param_1)s, %(param_2)s, %(param_3)s, %(param_4)s, %(param_5)s]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,739 INFO sqlalchemy.engine.Engine [cached since 0.3586s ago] {'table_name': 'maintenance_templates', 'param_1': 'r', 'param_2': 'p', 'param_3': 'f', 'param_4': 'v', 'param_5': 'm', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,753 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,754 INFO sqlalchemy.engine.Engine [generated in 0.00008s] {'typname_1': 'userrole', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,767 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,767 INFO sqlalchemy.engine.Engine [cached since 0.0132s ago] {'typname_1': 'unittype', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,781 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,781 INFO sqlalchemy.engine.Engine [cached since 0.02742s ago] {'typname_1': 'unitstatusenum', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,795 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,795 INFO sqlalchemy.engine.Engine [cached since 0.04171s ago] {'typname_1': 'strategytype', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,809 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,810 INFO sqlalchemy.engine.Engine [cached since 0.05608s ago] {'typname_1': 'risklevel', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,824 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,824 INFO sqlalchemy.engine.Engine [cached since 0.07037s ago] {'typname_1': 'risktype', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,838 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,838 INFO sqlalchemy.engine.Engine [cached since 0.08447s ago] {'typname_1': 'alertlevel', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,852 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,853 INFO sqlalchemy.engine.Engine [cached since 0.09914s ago] {'typname_1': 'virtualpowerplantstatus', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,866 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,866 INFO sqlalchemy.engine.Engine [cached since 0.1129s ago] {'typname_1': 'powerstationtype', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,882 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,882 INFO sqlalchemy.engine.Engine [cached since 0.1289s ago] {'typname_1': 'powerstationstatus', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,896 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,896 INFO sqlalchemy.engine.Engine [cached since 0.143s ago] {'typname_1': 'thirdpartytype', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,911 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,911 INFO sqlalchemy.engine.Engine [cached since 0.1572s ago] {'typname_1': 'certificationstatus', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,925 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,925 INFO sqlalchemy.engine.Engine [cached since 0.1713s ago] {'typname_1': 'resourcecapability', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,939 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,939 INFO sqlalchemy.engine.Engine [cached since 0.1856s ago] {'typname_1': 'dynamicrating', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,953 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,953 INFO sqlalchemy.engine.Engine [cached since 0.1998s ago] {'typname_1': 'auxiliaryservicetype', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,967 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,967 INFO sqlalchemy.engine.Engine [cached since 0.2141s ago] {'typname_1': 'maintenancetype', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,982 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,982 INFO sqlalchemy.engine.Engine [cached since 0.2283s ago] {'typname_1': 'maintenancepriority', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:57,996 INFO sqlalchemy.engine.Engine SELECT pg_catalog.pg_type.typname 
+FROM pg_catalog.pg_type JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_type.typnamespace 
+WHERE pg_catalog.pg_type.typname = %(typname_1)s AND pg_catalog.pg_type_is_visible(pg_catalog.pg_type.oid) AND pg_catalog.pg_namespace.nspname != %(nspname_1)s
+2025-06-24 15:53:57,996 INFO sqlalchemy.engine.Engine [cached since 0.2427s ago] {'typname_1': 'maintenancestatus', 'nspname_1': 'pg_catalog'}
+2025-06-24 15:53:58,010 INFO sqlalchemy.engine.Engine COMMIT
+INFO:     Started server process [13084]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     ('127.0.0.1', 65284) - "WebSocket /ws/realtime" [accepted]
+INFO:     connection open
+🚀 浙江省电力交易辅助系统启动中...
+📊 数据库连接: postgresql://sophon:p9unPdicriCogmEEQosw@pgm-bp1u8g26k633n1at9o.pg.rds.aliyuncs.com:5432/powertrading
+🔄 Redis 连接: redis://192.168.31.162:6379/0
+📈 InfluxDB 连接: http://192.168.31.162:8086
+✅ 业务数据生成器启动成功
+✅ WebSocket 连接管理器已准备就绪
+✅ WebSocket 连接已建立
+📈 WebSocket 连接建立，当前连接数: 1
+🚀 开始实时数据广播
+📡 数据广播循环开始
+INFO:     127.0.0.1:65361 - "GET /api/units/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65363 - "GET /api/system/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65380 - "GET /api/realtime/dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65381 - "GET /api/market/price-history?hours=24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65382 - "GET /api/units/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65383 - "GET /api/system/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65384 - "GET /api/risk/risk-alerts?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65426 - "GET /api/market/price-history?hours=24 HTTP/1.1" 200 OK
+💓 收到心跳ping，回复pong
+INFO:     127.0.0.1:49175 - "GET /api/market/price-history?hours=24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49176 - "GET /api/units/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49177 - "GET /api/system/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49178 - "GET /api/risk/risk-alerts?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49179 - "GET /api/realtime/dashboard/summary HTTP/1.1" 200 OK
+INFO:     connection closed
+⚠️ 消息处理错误: (1001, '')
+📉 WebSocket 连接断开，当前连接数: 0
+⏹️ 停止实时数据广播
+⏹️ 数据广播任务已取消
+📡 数据广播循环结束
+INFO:     127.0.0.1:49471 - "GET /api/market/price-history?hours=24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49472 - "GET /api/units/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49473 - "GET /api/system/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49473 - "GET /api/risk/risk-alerts?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49472 - "GET /api/realtime/dashboard/summary HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 49486) - "WebSocket /ws/realtime" [accepted]
+INFO:     connection open
+✅ WebSocket 连接已建立
+📈 WebSocket 连接建立，当前连接数: 1
+🚀 开始实时数据广播
+📡 数据广播循环开始
+INFO:     127.0.0.1:49567 - "GET /api/trading/records?page=1&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49568 - "GET /api/trading/records?page=1&limit=20 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     ('127.0.0.1', 49577) - "WebSocket /ws/realtime" [accepted]
+INFO:     connection open
+INFO:     connection closed
+⚠️ 消息处理错误: (1001, '')
+📉 WebSocket 连接断开，当前连接数: 0
+⏹️ 停止实时数据广播
+⏹️ 数据广播任务已取消
+📡 数据广播循环结束
+✅ WebSocket 连接已建立
+📈 WebSocket 连接建立，当前连接数: 1
+🚀 开始实时数据广播
+📡 数据广播循环开始
+⚠️ 消息处理错误: (1001, '')
+📉 WebSocket 连接断开，当前连接数: 0
+⏹️ 停止实时数据广播
+⏹️ 数据广播任务已取消
+📡 数据广播循环结束
+INFO:     127.0.0.1:49568 - "GET /api/trading/records?page=1&limit=20 HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 49590) - "WebSocket /ws/realtime" [accepted]
+INFO:     connection open
+INFO:     connection closed
+✅ WebSocket 连接已建立
+📈 WebSocket 连接建立，当前连接数: 1
+🚀 开始实时数据广播
+📡 数据广播循环开始
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+💓 收到心跳ping，回复pong
+⚠️ 消息处理错误: (1001, '')
+📉 WebSocket 连接断开，当前连接数: 0
+⏹️ 停止实时数据广播
+⏹️ 数据广播任务已取消
+📡 数据广播循环结束
+INFO:     127.0.0.1:53616 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53617 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53617 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53616 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 53623) - "WebSocket /ws/realtime" [accepted]
+INFO:     connection open
+✅ WebSocket 连接已建立
+📈 WebSocket 连接建立，当前连接数: 1
+🚀 开始实时数据广播
+📡 数据广播循环开始
+INFO:     127.0.0.1:53758 - "GET /api/market/price-history?hours=24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53759 - "GET /api/units/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53760 - "GET /api/system/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53761 - "GET /api/market/price-history?hours=24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53762 - "GET /api/units/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53763 - "GET /api/system/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53763 - "GET /api/risk/risk-alerts?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53762 - "GET /api/risk/risk-alerts?limit=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53761 - "GET /api/realtime/dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53760 - "GET /api/realtime/dashboard/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53779 - "GET /api/trading/records?page=1&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53780 - "GET /api/trading/records?page=1&limit=20 HTTP/1.1" 200 OK
+INFO:     connection closed
+INFO:     ('127.0.0.1', 53793) - "WebSocket /ws/realtime" [accepted]
+INFO:     connection open
+INFO:     connection closed
+⚠️ 消息处理错误: (1001, '')
+📉 WebSocket 连接断开，当前连接数: 0
+⏹️ 停止实时数据广播
+⏹️ 数据广播任务已取消
+📡 数据广播循环结束
+✅ WebSocket 连接已建立
+📈 WebSocket 连接建立，当前连接数: 1
+🚀 开始实时数据广播
+📡 数据广播循环开始
+⚠️ 消息处理错误: (1001, '')
+📉 WebSocket 连接断开，当前连接数: 0
+⏹️ 停止实时数据广播
+⏹️ 数据广播任务已取消
+📡 数据广播循环结束
+INFO:     127.0.0.1:53780 - "GET /api/trading/records?page=1&limit=20 HTTP/1.1" 200 OK
+INFO:     ('127.0.0.1', 53809) - "WebSocket /ws/realtime" [accepted]
+INFO:     connection open
+✅ WebSocket 连接已建立
+📈 WebSocket 连接建立，当前连接数: 1
+🚀 开始实时数据广播
+📡 数据广播循环开始
+INFO:     127.0.0.1:53831 - "OPTIONS /api/advanced-prediction/load-forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53832 - "OPTIONS /api/advanced-prediction/load-forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53831 - "GET /api/advanced-prediction/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53833 - "GET /api/advanced-prediction/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53832 - "POST /api/advanced-prediction/load-forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53834 - "POST /api/advanced-prediction/load-forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53873 - "GET /api/advanced-prediction/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53874 - "GET /api/advanced-prediction/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53874 - "GET /api/settlement/financial-summary?period=current_month HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53873 - "GET /api/settlement/financial-summary?period=current_month HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53900 - "GET /api/settlement/reports HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53901 - "GET /api/settlement/reports HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53921 - "GET /api/trading/records?page=1&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53922 - "GET /api/trading/records?page=1&limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53973 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53974 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53974 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53973 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+💓 收到心跳ping，回复pong
+INFO:     127.0.0.1:54127 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54127 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+💓 收到心跳ping，回复pong
+INFO:     127.0.0.1:54298 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54298 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+💓 收到心跳ping，回复pong
+INFO:     127.0.0.1:54450 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54450 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+💓 收到心跳ping，回复pong
+INFO:     127.0.0.1:54608 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54608 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+💓 收到心跳ping，回复pong
+INFO:     127.0.0.1:54755 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54755 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+💓 收到心跳ping，回复pong
+INFO:     127.0.0.1:54911 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54911 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+💓 收到心跳ping，回复pong
+INFO:     127.0.0.1:55067 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55067 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+💓 收到心跳ping，回复pong
+INFO:     127.0.0.1:55227 - "OPTIONS /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55227 - "GET /api/dashboard/ HTTP/1.1" 200 OK
+INFO:     connection closed
+❌ 写入电站数据失败 (station_id=1): HTTPConnectionPool(host='192.168.31.162', port=8086): Read timed out. (read timeout=9.999818957876414)
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x105b06e90>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x13484aea0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x13484b360>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134a6af90>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134ac9bf0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134ac96a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134ac9370>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134ac8c00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134ac88d0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134ac8270>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134aca140>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134aca690>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134acabe0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134acb130>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134acb680>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134acbbd0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134b30160>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134b306b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134b30c00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134b31150>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134b316a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134acbf00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134acb9b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134acb460>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134acaf10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134aca9c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134aca470>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134ac9f20>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134ac89e0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134ac86b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134ac9040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134ac8d10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134ac98c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134b3c160>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134b3c6b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134b3cc00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134b3d150>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134b3d6a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134b3dbf0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134ac99d0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134ac8e20>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134ac8f30>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134ac85a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134ac8af0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134ac9e10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134aca360>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134aca8b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134acae00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134acb350>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134acb8a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134acbdf0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134b3d7b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134b3d260>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134b3cd10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134b3c7c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134b3c270>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134acbdf0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134acbac0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134acb570>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134acb020>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134acaad0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134aca580>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134aca030>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134ac87c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134ac8380>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134ac9260>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134ac9480>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134ac97b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134b3c050>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134b3c5a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134b3caf0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134b3d040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134b3d590>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134b3e140>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134ac97b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134ac8d10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134ac9040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134ac86b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134ac89e0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134ac9f20>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134aca470>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134aca9c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134acaf10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134acb460>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134acb9b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134acbf00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134b3e250>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134b3d6a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134b3d150>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134b3cc00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134b3c6b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134b3c160>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134acb9b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134acb460>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134acaf10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134aca9c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134aca470>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134ac9f20>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134ac89e0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134ac86b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134ac9040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134ac8d10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134ac97b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134b3c6b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134b3cc00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134b3d150>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134b3d6a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134b3e250>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134b3e580>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134ac97b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134ac8d10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134ac9040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134ac86b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134ac89e0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134ac9f20>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134aca470>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134aca9c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134acaf10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134acb460>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134acb9b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134acbf00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134b3dae0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134b3d7b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134b3d260>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134b3cd10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134b3c7c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134acbf00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134acb8a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134acb350>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134acae00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134aca8b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134aca360>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134ac9e10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134ac8af0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134ac85a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134ac8f30>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134ac8e20>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134ac99d0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134b3c490>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134b3c9e0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134b3cf30>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134b3d480>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134b3d9d0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134b3e690>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134ac96a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134ac9370>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134ac8c00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134ac88d0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134ac8270>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134aca140>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134aca690>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134acabe0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134acb130>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134acb680>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134acbbd0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134b3e140>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134b3d590>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134b3d040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134b3caf0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134b3c5a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134b3c050>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134b3ebe0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134acb9b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134acb460>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134acaf10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134aca9c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134aca470>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134ac9f20>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134ac89e0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134ac86b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134ac9040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134ac8d10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134b3e9c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134b3c7c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134b3cd10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134b3d260>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134b3d7b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134b3dae0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134b3e470>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134afc050>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134afc5a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134afcaf0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134afd040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134afd590>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134afdae0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134afe030>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134afe580>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134afead0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134aff020>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134aff570>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134affac0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134b20050>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134b205a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134b20af0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134b21040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134b21590>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134b21ae0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134b216a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134b21150>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134b20c00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134b206b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134b20160>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134b22030>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134b22580>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134b22ad0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134b23020>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134b23570>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134b23ac0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134b34050>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134b345a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134b34af0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134b35040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134b35590>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134b35ae0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134b359d0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134b35480>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134b34f30>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134b349e0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134b34490>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134b36030>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134b36580>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134b36ad0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134b37020>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134b37570>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134b37ac0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134b40050>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134b405a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134b40af0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134b41040>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134b41590>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134b41ae0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134b37f00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134b379b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134b37460>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134b36f10>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134b369c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134b36470>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134b34160>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134b346b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134b34c00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134b35150>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134b356a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134b41f20>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134b419d0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134b41480>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134b40f30>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134b409e0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134b40490>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134b42030>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134b358c0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134b35370>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=1): <urllib3.connection.HTTPConnection object at 0x134b34e20>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=2): <urllib3.connection.HTTPConnection object at 0x134b348d0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=3): <urllib3.connection.HTTPConnection object at 0x134b34380>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=4): <urllib3.connection.HTTPConnection object at 0x134b36140>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=5): <urllib3.connection.HTTPConnection object at 0x134b36690>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=6): <urllib3.connection.HTTPConnection object at 0x134b36be0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=7): <urllib3.connection.HTTPConnection object at 0x134b37130>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=8): <urllib3.connection.HTTPConnection object at 0x134b37680>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=9): <urllib3.connection.HTTPConnection object at 0x134b37bd0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=10): <urllib3.connection.HTTPConnection object at 0x134b40160>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=11): <urllib3.connection.HTTPConnection object at 0x134b406b0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=12): <urllib3.connection.HTTPConnection object at 0x134b40c00>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=13): <urllib3.connection.HTTPConnection object at 0x134b41150>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=14): <urllib3.connection.HTTPConnection object at 0x134b416a0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入电站数据失败 (station_id=15): <urllib3.connection.HTTPConnection object at 0x134b41bf0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=1): <urllib3.connection.HTTPConnection object at 0x134b42580>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=2): <urllib3.connection.HTTPConnection object at 0x134b37ac0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=3): <urllib3.connection.HTTPConnection object at 0x134b37570>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=4): <urllib3.connection.HTTPConnection object at 0x134b37020>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入VPP数据失败 (vpp_id=5): <urllib3.connection.HTTPConnection object at 0x134b36ad0>: Failed to establish a new connection: [Errno 65] No route to host
+❌ 写入市场数据失败: <urllib3.connection.HTTPConnection object at 0x134b36580>: Failed to establish a new connection: [Errno 65] No route to host
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [13084]
+INFO:     Stopping reloader process [13052]

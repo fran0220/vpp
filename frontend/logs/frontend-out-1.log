@@ -1,0 +1,22 @@
+🚀 启动 PowerTrading 前端服务...
+📋 环境信息:
+   - Node.js: v22.0.0
+   - npm: 10.5.1
+
+📋 启动配置:
+   - 主机: localhost
+   - 端口: 3000
+   - API地址: http://127.0.0.1:8000
+   - WebSocket地址: ws://127.0.0.1:8000/ws/realtime
+
+🌟 启动 React 开发服务器...
+
+> frontend@0.1.0 start
+> next start
+
+   ▲ Next.js 15.3.4
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.31.242:3000
+
+ ✓ Starting...
+ ✓ Ready in 311ms

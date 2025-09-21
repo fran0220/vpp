@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System Test</title>
+    <style>
+        /* Import the design system styles */
+        @import url('http://localhost:3002/_next/static/css/app/globals.css');
+        
+        body {
+            margin: 0;
+            padding: 20px;
+            background: var(--background);
+            color: var(--foreground);
+            font-family: system-ui, sans-serif;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 class="text-heading-1 text-gradient-electric">Design System Test</h1>
+        
+        <div class="test-section">
+            <h2 class="text-heading-2">Cards</h2>
+            <div class="card-grid card-grid-2">
+                <div class="card-electric p-6">
+                    <h3 class="text-heading-3">Electric Card</h3>
+                    <p class="text-body">This is an electric-themed card.</p>
+                </div>
+                <div class="card-glow p-6">
+                    <h3 class="text-heading-3">Glow Card</h3>
+                    <p class="text-body">This is a glow-themed card.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="text-heading-2">Buttons</h2>
+            <div class="flex space-x-4">
+                <button class="btn-electric button-md">Electric Button</button>
+                <button class="btn-power button-md">Power Button</button>
+                <button class="btn-danger button-md">Danger Button</button>
+                <button class="btn-ghost-electric button-md">Ghost Electric</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="text-heading-2">Status Indicators</h2>
+            <div class="flex space-x-4">
+                <div class="power-status-normal">Normal</div>
+                <div class="power-status-warning">Warning</div>
+                <div class="power-status-critical">Critical</div>
+                <div class="power-status-offline">Offline</div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="text-heading-2">Progress Bars</h2>
+            <div class="space-y-4">
+                <div class="progress-container">
+                    <div class="progress-bar progress-electric" style="width: 75%"></div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar progress-success" style="width: 50%"></div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar progress-warning" style="width: 25%"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2 class="text-heading-2">Typography</h2>
+            <h1 class="text-heading-1">Heading 1</h1>
+            <h2 class="text-heading-2">Heading 2</h2>
+            <h3 class="text-heading-3">Heading 3</h3>
+            <h4 class="text-heading-4">Heading 4</h4>
+            <p class="text-body-large">Body Large Text</p>
+            <p class="text-body">Body Text</p>
+            <p class="text-body-small">Body Small Text</p>
+            <p class="text-caption">Caption Text</p>
+        </div>
+    </div>
+</body>
+</html>

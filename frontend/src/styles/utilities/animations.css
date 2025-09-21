@@ -1,0 +1,356 @@
+/* 动画工具类 */
+
+/* 基础动画类 */
+
+@layer components {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-slide-down {
+    animation: slideDown 0.5s ease-out;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .animate-data-flow {
+    animation: dataFlow 3s linear infinite;
+  }
+
+/* 动画关键帧定义 */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      transform: translateY(-30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+    }
+  }
+
+  @keyframes dataFlow {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+/* 悬停动画 */
+  .hover-lift {
+    @apply transition-transform duration-300 hover:transform hover:-translate-y-1;
+  }
+
+  .hover-scale {
+    @apply transition-transform duration-300 hover:transform hover:scale-105;
+  }
+
+  .hover-glow {
+    @apply transition-shadow duration-300 hover:shadow-glow;
+  }
+
+  .hover-electric {
+    @apply transition-all duration-300 hover:border-electric-blue hover:shadow-electric-md;
+  }
+
+/* 点击动画 */
+  .active-scale {
+    @apply transition-transform duration-150 active:transform active:scale-95;
+  }
+
+  .active-press {
+    @apply transition-all duration-150 active:transform active:scale-98 active:brightness-90;
+  }
+
+/* 加载动画 */
+  .loading-spin {
+    @apply animate-spin;
+  }
+
+  .loading-pulse {
+    @apply animate-pulse;
+  }
+
+  .loading-bounce {
+    @apply animate-bounce;
+  }
+
+/* 数据流动画 */
+  .data-stream {
+    @apply relative overflow-hidden;
+  }
+
+  .data-stream::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-electric-blue/20 to-transparent;
+    @apply animate-data-flow;
+  }
+
+/* 电力效果动画 */
+  .electric-border {
+    @apply relative;
+  }
+
+  .electric-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-lg;
+    background: linear-gradient(45deg, var(--color-electric-blue), var(--color-electric-cyan), var(--color-electric-green), var(--color-electric-blue));
+    background-size: 400% 400%;
+    animation: electric-flow 3s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  @keyframes electric-flow {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+/* 闪烁动画 */
+  .blink {
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 50% {
+      opacity: 1;
+    }
+    51%, 100% {
+      opacity: 0.3;
+    }
+  }
+
+/* 呼吸动画 */
+  .breathe {
+    animation: breathe 2s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.8;
+    }
+  }
+
+/* 摇摆动画 */
+  .shake {
+    animation: shake 0.5s ease-in-out;
+  }
+
+  @keyframes shake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-5px);
+    }
+    75% {
+      transform: translateX(5px);
+    }
+  }
+
+/* 旋转动画 */
+  .rotate-slow {
+    animation: rotate 3s linear infinite;
+  }
+
+  .rotate-fast {
+    animation: rotate 1s linear infinite;
+  }
+
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+/* 弹跳进入 */
+  .bounce-in {
+    animation: bounceIn 0.6s ease-out;
+  }
+
+  @keyframes bounceIn {
+    0% {
+      transform: scale(0.3);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.8;
+    }
+    70% {
+      transform: scale(0.9);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+/* 滑动进入 */
+  .slide-in-left {
+    animation: slideInLeft 0.5s ease-out;
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.5s ease-out;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+/* 渐变进入 */
+  .fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  .fade-in-down {
+    animation: fadeInDown 0.6s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInDown {
+    from {
+      transform: translateY(-30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+/* 延迟动画 */
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .delay-500 {
+    animation-delay: 500ms;
+  }
+
+/* 动画持续时间 */
+  .duration-fast {
+    animation-duration: 150ms;
+  }
+
+  .duration-normal {
+    animation-duration: 300ms;
+  }
+
+  .duration-slow {
+    animation-duration: 500ms;
+  }
+
+/* 减少动画（可访问性） */
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .animate-slide-up,
+    .animate-slide-down,
+    .animate-pulse-glow,
+    .animate-data-flow,
+    .hover-lift,
+    .hover-scale,
+    .data-stream::before,
+    .electric-border::before,
+    .blink,
+    .breathe,
+    .shake,
+    .rotate-slow,
+    .rotate-fast,
+    .bounce-in,
+    .slide-in-left,
+    .slide-in-right,
+    .fade-in-up,
+    .fade-in-down {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+}

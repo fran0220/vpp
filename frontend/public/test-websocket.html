@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebSocket 连接测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .log {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 10px;
+            height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .connected { background: #d4edda; color: #155724; }
+        .disconnected { background: #f8d7da; color: #721c24; }
+        .connecting { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+    <h1>WebSocket 连接测试</h1>
+    
+    <div id="status" class="status disconnected">状态: 未连接</div>
+    
+    <div>
+        <button onclick="connect()">连接</button>
+        <button onclick="disconnect()">断开</button>
+        <button onclick="sendPing()">发送心跳</button>
+        <button onclick="clearLog()">清空日志</button>
+    </div>
+    
+    <h3>连接日志:</h3>
+    <div id="log" class="log"></div>
+
+    <script>
+        let ws = null;
+        let reconnectAttempts = 0;
+        const maxReconnectAttempts = 5;
+        
+        function log(message) {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            logDiv.innerHTML += `[${timestamp}] ${message}\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+            console.log(message);
+        }
+        
+        function updateStatus(status, className) {
+            const statusDiv = document.getElementById('status');
+            statusDiv.textContent = `状态: ${status}`;
+            statusDiv.className = `status ${className}`;
+        }
+        
+        function connect() {
+            if (ws && (ws.readyState === WebSocket.CONNECTING || ws.readyState === WebSocket.OPEN)) {
+                log('⚠️ WebSocket已经连接或正在连接中');
+                return;
+            }
+
+            // 尝试多个URL，包括不同的协议和端口
+            // 优先使用环境变量配置，然后尝试常见的本地地址
+            const wsUrls = [
+                // 从环境变量获取WebSocket URL（如果在实际应用中）
+                'ws://127.0.0.1:8000/ws/realtime',
+                'ws://localhost:8000/ws/realtime',
+                'ws://0.0.0.0:8000/ws/realtime'
+            ];
+
+            let currentUrlIndex = 0;
+
+            function tryConnect(urlIndex = 0) {
+                if (urlIndex >= wsUrls.length) {
+                    log('❌ 所有WebSocket URL都尝试失败');
+                    updateStatus('连接失败', 'disconnected');
+                    return;
+                }
+
+                const wsUrl = wsUrls[urlIndex];
+                log(`🔗 尝试连接到: ${wsUrl}`);
+                updateStatus('连接中...', 'connecting');
+
+                try {
+                    ws = new WebSocket(wsUrl);
+
+                    // 设置连接超时
+                    const connectTimeout = setTimeout(() => {
+                        if (ws && ws.readyState === WebSocket.CONNECTING) {
+                            log(`⏰ 连接超时，尝试下一个URL`);
+                            ws.close();
+                            tryConnect(urlIndex + 1);
+                        }
+                    }, 5000);
+
+                    ws.onopen = function(event) {
+                        clearTimeout(connectTimeout);
+                        log(`✅ WebSocket连接成功建立! URL: ${wsUrl}`);
+                        updateStatus('已连接', 'connected');
+                        reconnectAttempts = 0;
+                        currentUrlIndex = urlIndex; // 记住成功的URL
+                    };
+
+                    ws.onmessage = function(event) {
+                        log(`📨 收到消息: ${event.data}`);
+
+                        try {
+                            const message = JSON.parse(event.data);
+                            log(`📋 消息类型: ${message.type}`);
+                            if (message.data) {
+                                log(`📋 消息内容: ${JSON.stringify(message.data, null, 2)}`);
+                            }
+                        } catch (e) {
+                            log(`⚠️ 消息不是有效的JSON格式`);
+                        }
+                    };
+
+                    ws.onclose = function(event) {
+                        clearTimeout(connectTimeout);
+                        log(`❌ WebSocket连接关闭 - 代码: ${event.code}, 原因: ${event.reason || '无'}, 是否正常: ${event.wasClean}`);
+                        updateStatus('已断开', 'disconnected');
+
+                        // 如果不是正常关闭，尝试重连
+                        if (event.code !== 1000 && event.code !== 1001 && reconnectAttempts < maxReconnectAttempts) {
+                            reconnectAttempts++;
+                            const delay = Math.min(1000 * Math.pow(2, reconnectAttempts - 1), 10000);
+                            log(`🔄 ${delay}ms后尝试重连 (${reconnectAttempts}/${maxReconnectAttempts})`);
+                            setTimeout(() => tryConnect(currentUrlIndex), delay);
+                        }
+                    };
+
+                    ws.onerror = function(error) {
+                        clearTimeout(connectTimeout);
+                        log(`❌ WebSocket错误: ${error.type || 'error'}`);
+
+                        // 如果是连接错误，尝试下一个URL
+                        if (ws.readyState === WebSocket.CONNECTING || ws.readyState === WebSocket.CLOSED) {
+                            log(`🔄 尝试下一个URL...`);
+                            setTimeout(() => tryConnect(urlIndex + 1), 1000);
+                        } else {
+                            updateStatus('连接错误', 'disconnected');
+                        }
+                    };
+
+                } catch (error) {
+                    log(`❌ 创建WebSocket失败: ${error.message}`);
+                    tryConnect(urlIndex + 1);
+                }
+            }
+
+            tryConnect(0);
+        }
+        
+        function disconnect() {
+            if (ws) {
+                log('🔌 手动断开WebSocket连接');
+                ws.close(1000, '用户手动断开');
+                ws = null;
+            } else {
+                log('⚠️ 没有活动的WebSocket连接');
+            }
+        }
+        
+        function sendPing() {
+            if (ws && ws.readyState === WebSocket.OPEN) {
+                const pingMessage = {
+                    type: 'ping',
+                    timestamp: new Date().toISOString()
+                };
+                ws.send(JSON.stringify(pingMessage));
+                log(`💓 发送心跳: ${JSON.stringify(pingMessage)}`);
+            } else {
+                log('⚠️ WebSocket未连接，无法发送心跳');
+            }
+        }
+        
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+        
+        // 检查浏览器支持
+        function checkBrowserSupport() {
+            log('🔍 检查浏览器支持...');
+            log(`📱 用户代理: ${navigator.userAgent}`);
+            log(`🌐 当前页面URL: ${window.location.href}`);
+            log(`🔒 页面协议: ${window.location.protocol}`);
+
+            if (typeof WebSocket === 'undefined') {
+                log('❌ 浏览器不支持WebSocket');
+                return false;
+            } else {
+                log('✅ 浏览器支持WebSocket');
+            }
+
+            // 检查混合内容策略
+            if (window.location.protocol === 'https:') {
+                log('⚠️ 当前页面使用HTTPS，WebSocket连接可能需要使用WSS协议');
+            } else {
+                log('ℹ️ 当前页面使用HTTP，可以使用WS协议');
+            }
+
+            return true;
+        }
+
+        // 测试网络连接
+        function testNetworkConnection() {
+            log('🌐 测试网络连接...');
+
+            // 测试HTTP连接到后端
+            const testUrls = [
+                'http://127.0.0.1:8000/health',
+                'http://localhost:8000/health'
+            ];
+
+            let testIndex = 0;
+            function testNextUrl() {
+                if (testIndex >= testUrls.length) {
+                    log('❌ 所有HTTP连接测试都失败');
+                    log('💡 建议: 确保后端服务正在运行');
+                    return;
+                }
+
+                const testUrl = testUrls[testIndex];
+                log(`🌐 测试HTTP连接: ${testUrl}`);
+
+                fetch(testUrl)
+                    .then(response => {
+                        if (response.ok) {
+                            log(`✅ HTTP连接成功: ${testUrl}`);
+                            return response.text();
+                        } else {
+                            log(`⚠️ HTTP连接返回状态 ${response.status}: ${testUrl}`);
+                            testIndex++;
+                            setTimeout(testNextUrl, 1000);
+                        }
+                    })
+                    .then(data => {
+                        if (data) {
+                            log(`📋 后端响应: ${data}`);
+                        }
+                    })
+                    .catch(error => {
+                        log(`❌ HTTP连接失败: ${testUrl} - ${error.message}`);
+                        testIndex++;
+                        setTimeout(testNextUrl, 1000);
+                    });
+            }
+
+            testNextUrl();
+        }
+
+        // 页面加载时自动连接
+        window.onload = function() {
+            log('🚀 页面加载完成，准备测试WebSocket连接');
+
+            if (checkBrowserSupport()) {
+                testNetworkConnection();
+
+                // 延迟一秒后开始连接测试
+                setTimeout(() => {
+                    log('🔄 开始WebSocket连接测试...');
+                }, 1000);
+            }
+        };
+    </script>
+</body>
+</html>

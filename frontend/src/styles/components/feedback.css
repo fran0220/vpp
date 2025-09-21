@@ -1,0 +1,335 @@
+/* 反馈组件样式 */
+
+@layer components {
+  /* 警告框组件 */
+  .alert {
+    @apply relative w-full rounded-lg border p-4;
+    @apply [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4;
+  }
+
+.alert-default {
+  @apply bg-background-card text-foreground border-border;
+}
+
+.alert-success {
+  @apply bg-status-success/10 text-status-success border-status-success/30;
+}
+
+.alert-warning {
+  @apply bg-status-warning/10 text-status-warning border-status-warning/30;
+}
+
+.alert-error {
+  @apply bg-status-error/10 text-status-error border-status-error/30;
+}
+
+.alert-info {
+  @apply bg-status-info/10 text-status-info border-status-info/30;
+}
+
+.alert-electric {
+  @apply bg-electric-blue/10 text-electric-blue border-electric-blue/30;
+}
+
+/* 警告框标题 */
+.alert-title {
+  @apply mb-1 font-medium leading-none tracking-tight;
+}
+
+/* 警告框描述 */
+.alert-description {
+  @apply text-sm opacity-90;
+}
+
+/* 通知组件 */
+.toast {
+  @apply pointer-events-auto relative flex w-full items-center justify-between space-x-4 overflow-hidden rounded-md border p-6 pr-8 shadow-lg transition-all;
+  @apply bg-background-card text-foreground border-border;
+}
+
+.toast-success {
+  @apply border-status-success/30 bg-status-success/10;
+}
+
+.toast-warning {
+  @apply border-status-warning/30 bg-status-warning/10;
+}
+
+.toast-error {
+  @apply border-status-error/30 bg-status-error/10;
+}
+
+.toast-info {
+  @apply border-status-info/30 bg-status-info/10;
+}
+
+/* 通知关闭按钮 */
+.toast-close {
+  @apply absolute right-2 top-2 rounded-md p-1 text-foreground-muted opacity-0 transition-opacity hover:text-foreground focus:opacity-100 focus:outline-none focus:ring-2 group-hover:opacity-100;
+}
+
+/* 通知标题 */
+.toast-title {
+  @apply text-sm font-semibold;
+}
+
+/* 通知描述 */
+.toast-description {
+  @apply text-sm opacity-90;
+}
+
+/* 通知动作按钮 */
+  .toast-action {
+    @apply inline-flex h-8 shrink-0 items-center justify-center rounded-md border bg-transparent px-3 text-xs font-medium ring-offset-background transition-colors hover:bg-background-hover disabled:pointer-events-none disabled:opacity-50;
+  }
+  .toast-action { outline: none; }
+  .toast-action:focus-visible {
+    box-shadow:
+      0 0 0 var(--ring-offset, 2px) var(--surface-background),
+      0 0 0 calc(var(--ring-offset, 2px) + var(--ring-width, 2px)) var(--ring-color, var(--color-electric-blue));
+  }
+
+/* 加载状态组件 */
+.loading {
+  @apply flex items-center justify-center;
+}
+
+.loading-spinner {
+  @apply animate-spin rounded-full border-2 border-transparent border-t-current;
+}
+
+.loading-spinner-sm {
+  @apply h-4 w-4;
+}
+
+.loading-spinner-md {
+  @apply h-6 w-6;
+}
+
+.loading-spinner-lg {
+  @apply h-8 w-8;
+}
+
+.loading-dots {
+  @apply flex space-x-1;
+}
+
+.loading-dot {
+  @apply h-2 w-2 rounded-full bg-current animate-pulse;
+}
+
+.loading-dot:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.loading-dot:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+/* 进度条组件 */
+.progress {
+  @apply relative h-4 w-full overflow-hidden rounded-full bg-background-tertiary;
+}
+
+.progress-indicator {
+  @apply h-full w-full flex-1 bg-electric-blue transition-all;
+}
+
+.progress-success .progress-indicator {
+  @apply bg-status-success;
+}
+
+.progress-warning .progress-indicator {
+  @apply bg-status-warning;
+}
+
+.progress-error .progress-indicator {
+  @apply bg-status-error;
+}
+
+/* 步骤指示器 */
+.stepper {
+  @apply flex items-center;
+}
+
+.step {
+  @apply flex items-center;
+}
+
+.step-indicator {
+  @apply flex h-8 w-8 items-center justify-center rounded-full border-2 text-sm font-medium;
+}
+
+.step-pending {
+  @apply border-border bg-background text-foreground-muted;
+}
+
+.step-current {
+  @apply border-electric-blue bg-electric-blue text-background;
+}
+
+.step-completed {
+  @apply border-status-success bg-status-success text-background;
+}
+
+.step-connector {
+  @apply h-px w-12 bg-border;
+}
+
+.step-connector-completed {
+  @apply bg-status-success;
+}
+
+/* 状态徽章 */
+.status-badge {
+  @apply inline-flex items-center rounded-full px-2 py-1 text-xs font-medium;
+}
+
+.status-online {
+  @apply bg-status-success/20 text-status-success;
+}
+
+.status-offline {
+  @apply bg-status-error/20 text-status-error;
+}
+
+.status-pending {
+  @apply bg-status-warning/20 text-status-warning;
+}
+
+.status-maintenance {
+  @apply bg-status-info/20 text-status-info;
+}
+
+/* 确认对话框 */
+.confirm-dialog {
+  @apply fixed inset-0 z-50 flex items-center justify-center;
+}
+
+.confirm-overlay {
+  @apply absolute inset-0 bg-black/50;
+}
+
+.confirm-content {
+  @apply relative bg-background-card border border-border rounded-lg shadow-xl max-w-md w-full mx-4 p-6;
+}
+
+.confirm-header {
+  @apply flex items-center space-x-3 mb-4;
+}
+
+.confirm-icon {
+  @apply h-6 w-6;
+}
+
+.confirm-icon-warning {
+  @apply text-status-warning;
+}
+
+.confirm-icon-error {
+  @apply text-status-error;
+}
+
+.confirm-icon-info {
+  @apply text-status-info;
+}
+
+.confirm-title {
+  @apply text-lg font-semibold text-foreground;
+}
+
+.confirm-description {
+  @apply text-foreground-muted mb-6;
+}
+
+.confirm-actions {
+  @apply flex items-center justify-end space-x-3;
+}
+
+/* 错误边界 */
+.error-boundary {
+  @apply flex flex-col items-center justify-center min-h-[400px] p-8 text-center;
+}
+
+.error-boundary-icon {
+  @apply h-16 w-16 text-status-error mb-4;
+}
+
+.error-boundary-title {
+  @apply text-xl font-semibold text-foreground mb-2;
+}
+
+.error-boundary-message {
+  @apply text-foreground-muted mb-6;
+}
+
+.error-boundary-actions {
+  @apply flex items-center space-x-4;
+}
+
+/* 反馈表单 */
+.feedback-form {
+  @apply space-y-4;
+}
+
+.feedback-rating {
+  @apply flex items-center space-x-2;
+}
+
+.rating-star {
+  @apply h-6 w-6 cursor-pointer transition-colors;
+}
+
+.rating-star-empty {
+  @apply text-foreground-muted hover:text-electric-yellow;
+}
+
+.rating-star-filled {
+  @apply text-electric-yellow;
+}
+
+/* 帮助提示 */
+.help-tooltip {
+  @apply relative inline-block;
+}
+
+.help-trigger {
+  @apply h-4 w-4 text-foreground-muted hover:text-foreground cursor-help;
+}
+
+.help-content {
+  @apply absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 px-3 py-2 text-xs text-foreground bg-background-card border border-border rounded shadow-lg whitespace-nowrap;
+  @apply opacity-0 invisible transition-all duration-200;
+}
+
+.help-tooltip:hover .help-content {
+  @apply opacity-100 visible;
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+  .alert {
+    @apply p-3;
+  }
+  
+  .toast {
+    @apply p-4;
+  }
+  
+  .confirm-content {
+    @apply mx-2 p-4;
+  }
+  
+  .confirm-actions {
+    @apply flex-col space-x-0 space-y-3;
+  }
+  
+    .error-boundary {
+      @apply p-4;
+    }
+  }
+}

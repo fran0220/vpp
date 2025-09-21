@@ -1,0 +1,292 @@
+/* 间距工具类 */
+
+/* 内边距工具类 */
+
+@layer components {
+  .p-xs { @apply p-1; }
+  .p-sm { @apply p-2; }
+  .p-md { @apply p-4; }
+  .p-lg { @apply p-6; }
+  .p-xl { @apply p-8; }
+  .p-2xl { @apply p-12; }
+  .p-3xl { @apply p-16; }
+
+/* 水平内边距 */
+  .px-xs { @apply px-1; }
+  .px-sm { @apply px-2; }
+  .px-md { @apply px-4; }
+  .px-lg { @apply px-6; }
+  .px-xl { @apply px-8; }
+  .px-2xl { @apply px-12; }
+  .px-3xl { @apply px-16; }
+
+/* 垂直内边距 */
+  .py-xs { @apply py-1; }
+  .py-sm { @apply py-2; }
+  .py-md { @apply py-4; }
+  .py-lg { @apply py-6; }
+  .py-xl { @apply py-8; }
+  .py-2xl { @apply py-12; }
+  .py-3xl { @apply py-16; }
+
+/* 外边距工具类 */
+  .m-xs { @apply m-1; }
+  .m-sm { @apply m-2; }
+  .m-md { @apply m-4; }
+  .m-lg { @apply m-6; }
+  .m-xl { @apply m-8; }
+  .m-2xl { @apply m-12; }
+  .m-3xl { @apply m-16; }
+
+/* 水平外边距 */
+  .mx-xs { @apply mx-1; }
+  .mx-sm { @apply mx-2; }
+  .mx-md { @apply mx-4; }
+  .mx-lg { @apply mx-6; }
+  .mx-xl { @apply mx-8; }
+  .mx-2xl { @apply mx-12; }
+  .mx-3xl { @apply mx-16; }
+
+/* 垂直外边距 */
+  .my-xs { @apply my-1; }
+  .my-sm { @apply my-2; }
+  .my-md { @apply my-4; }
+  .my-lg { @apply my-6; }
+  .my-xl { @apply my-8; }
+  .my-2xl { @apply my-12; }
+  .my-3xl { @apply my-16; }
+
+/* 顶部外边距 */
+  .mt-xs { @apply mt-1; }
+  .mt-sm { @apply mt-2; }
+  .mt-md { @apply mt-4; }
+  .mt-lg { @apply mt-6; }
+  .mt-xl { @apply mt-8; }
+  .mt-2xl { @apply mt-12; }
+  .mt-3xl { @apply mt-16; }
+
+/* 底部外边距 */
+  .mb-xs { @apply mb-1; }
+  .mb-sm { @apply mb-2; }
+  .mb-md { @apply mb-4; }
+  .mb-lg { @apply mb-6; }
+  .mb-xl { @apply mb-8; }
+  .mb-2xl { @apply mb-12; }
+  .mb-3xl { @apply mb-16; }
+
+/* 左侧外边距 */
+  .ml-xs { @apply ml-1; }
+  .ml-sm { @apply ml-2; }
+  .ml-md { @apply ml-4; }
+  .ml-lg { @apply ml-6; }
+  .ml-xl { @apply ml-8; }
+  .ml-2xl { @apply ml-12; }
+  .ml-3xl { @apply ml-16; }
+
+/* 右侧外边距 */
+  .mr-xs { @apply mr-1; }
+  .mr-sm { @apply mr-2; }
+  .mr-md { @apply mr-4; }
+  .mr-lg { @apply mr-6; }
+  .mr-xl { @apply mr-8; }
+  .mr-2xl { @apply mr-12; }
+  .mr-3xl { @apply mr-16; }
+
+/* 间隙工具类 */
+  .gap-xs { @apply gap-1; }
+  .gap-sm { @apply gap-2; }
+  .gap-md { @apply gap-4; }
+  .gap-lg { @apply gap-6; }
+  .gap-xl { @apply gap-8; }
+  .gap-2xl { @apply gap-12; }
+  .gap-3xl { @apply gap-16; }
+
+/* 行间隙 */
+  .gap-y-xs { @apply gap-y-1; }
+  .gap-y-sm { @apply gap-y-2; }
+  .gap-y-md { @apply gap-y-4; }
+  .gap-y-lg { @apply gap-y-6; }
+  .gap-y-xl { @apply gap-y-8; }
+  .gap-y-2xl { @apply gap-y-12; }
+  .gap-y-3xl { @apply gap-y-16; }
+
+/* 列间隙 */
+  .gap-x-xs { @apply gap-x-1; }
+  .gap-x-sm { @apply gap-x-2; }
+  .gap-x-md { @apply gap-x-4; }
+  .gap-x-lg { @apply gap-x-6; }
+  .gap-x-xl { @apply gap-x-8; }
+  .gap-x-2xl { @apply gap-x-12; }
+  .gap-x-3xl { @apply gap-x-16; }
+
+/* 空间分布工具类 */
+  .space-y-xs > * + * { @apply mt-1; }
+  .space-y-sm > * + * { @apply mt-2; }
+  .space-y-md > * + * { @apply mt-4; }
+  .space-y-lg > * + * { @apply mt-6; }
+  .space-y-xl > * + * { @apply mt-8; }
+  .space-y-2xl > * + * { @apply mt-12; }
+  .space-y-3xl > * + * { @apply mt-16; }
+
+  .space-x-xs > * + * { @apply ml-1; }
+  .space-x-sm > * + * { @apply ml-2; }
+  .space-x-md > * + * { @apply ml-4; }
+  .space-x-lg > * + * { @apply ml-6; }
+  .space-x-xl > * + * { @apply ml-8; }
+  .space-x-2xl > * + * { @apply ml-12; }
+  .space-x-3xl > * + * { @apply ml-16; }
+
+/* 容器间距 */
+  .container-spacing {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-spacing {
+    @apply py-12 lg:py-16;
+  }
+
+  .content-spacing {
+    @apply space-y-6 lg:space-y-8;
+  }
+
+/* 组件间距 */
+  .card-spacing {
+    @apply p-6 lg:p-8;
+  }
+
+  .form-spacing {
+    @apply space-y-4 lg:space-y-6;
+  }
+
+  .button-spacing {
+    @apply space-x-3 lg:space-x-4;
+  }
+
+/* 网格间距 */
+  .grid-spacing-sm {
+    @apply gap-4;
+  }
+
+  .grid-spacing-md {
+    @apply gap-6;
+  }
+
+  .grid-spacing-lg {
+    @apply gap-8;
+  }
+
+/* 列表间距 */
+  .list-spacing {
+    @apply space-y-3;
+  }
+
+  .list-spacing-sm {
+    @apply space-y-2;
+  }
+
+  .list-spacing-lg {
+    @apply space-y-4;
+  }
+
+/* 导航间距 */
+  .nav-spacing {
+    @apply space-x-6 lg:space-x-8;
+  }
+
+  .nav-item-spacing {
+    @apply px-3 py-2;
+  }
+
+/* 表格间距 */
+  .table-spacing {
+    @apply px-6 py-4;
+  }
+
+  .table-header-spacing {
+    @apply px-6 py-3;
+  }
+
+/* 模态框间距 */
+  .modal-spacing {
+    @apply p-6 lg:p-8;
+  }
+
+  .modal-header-spacing {
+    @apply pb-4 mb-4;
+  }
+
+  .modal-footer-spacing {
+    @apply pt-4 mt-4;
+  }
+
+/* 响应式间距 */
+  .responsive-spacing {
+    @apply p-4 md:p-6 lg:p-8;
+  }
+
+  .responsive-margin {
+    @apply m-4 md:m-6 lg:m-8;
+  }
+
+  .responsive-gap {
+    @apply gap-4 md:gap-6 lg:gap-8;
+  }
+
+/* 移动端间距优化 */
+@media (max-width: 768px) {
+    .mobile-spacing-sm {
+      @apply p-2;
+    }
+  
+    .mobile-spacing-md {
+      @apply p-4;
+    }
+  
+    .mobile-spacing-lg {
+      @apply p-6;
+    }
+  
+    .mobile-gap-sm {
+      @apply gap-2;
+    }
+  
+    .mobile-gap-md {
+      @apply gap-4;
+    }
+  
+    .mobile-gap-lg {
+      @apply gap-6;
+    }
+  }
+
+/* 平板端间距优化 */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .tablet-spacing-sm {
+      @apply p-4;
+    }
+  
+    .tablet-spacing-md {
+      @apply p-6;
+    }
+  
+    .tablet-spacing-lg {
+      @apply p-8;
+    }
+  }
+
+/* 桌面端间距优化 */
+@media (min-width: 1025px) {
+    .desktop-spacing-sm {
+      @apply p-6;
+    }
+  
+    .desktop-spacing-md {
+      @apply p-8;
+    }
+  
+    .desktop-spacing-lg {
+      @apply p-12;
+    }
+  }
+
+}

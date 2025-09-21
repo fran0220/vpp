@@ -1,0 +1,622 @@
+/* 电力工业UI组件系统 - Electric Industrial UI Components */
+
+@layer components {
+  /* ==========================================
+     电力工业级按钮系统 (Electric Industrial Button System)
+     ========================================== */
+
+  /* 主要电力按钮 - Primary Electric Button */
+  /* 语义主按钮（使用别名与角色变量） */
+  .btn-semantic-primary {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: var(--interactive-primary-fg);
+    font-weight: 600;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    border: none;
+    transition: var(--transition-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-electric-md), 0 0 20px color-mix(in srgb, var(--color-primary) 20%, transparent);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-semantic-primary:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-electric-green) 100%);
+    box-shadow: var(--shadow-electric-lg), 0 0 30px color-mix(in srgb, var(--color-primary) 30%, transparent);
+  }
+
+  .btn-semantic-primary:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-electric-md), 0 0 15px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+
+  /* 语义幽灵按钮 */
+  .btn-semantic-ghost {
+    border: 2px solid var(--interactive-ghost-border);
+    color: var(--interactive-ghost-fg);
+    background: var(--interactive-ghost-bg);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    transition: var(--transition-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .btn-semantic-ghost:hover {
+    color: var(--color-background);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px color-mix(in srgb, var(--color-primary) 40%, transparent);
+  }
+
+  /* 语义描边按钮 */
+  .btn-semantic-outline {
+    border: 2px solid var(--interactive-outline-border);
+    color: var(--interactive-outline-fg);
+    background: var(--interactive-outline-bg);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    transition: var(--transition-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .btn-semantic-outline:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 25px color-mix(in srgb, var(--color-primary) 30%, transparent);
+  }
+
+  /* 兼容旧按钮命名（保留现有视觉） */
+  .btn-electric {
+    background: linear-gradient(135deg, var(--color-electric-blue) 0%, var(--color-electric-cyan) 100%);
+    color: var(--color-background);
+    font-weight: 600;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    border: none;
+    transition: var(--transition-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-electric-md), 0 0 20px color-mix(in srgb, var(--color-electric-blue) 20%, transparent);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-electric::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, white 20%, transparent), transparent);
+    transition: var(--transition-slow);
+  }
+
+  .btn-electric:hover {
+    background: linear-gradient(135deg, var(--color-electric-cyan) 0%, var(--color-electric-green) 100%);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-electric-lg), 0 0 30px color-mix(in srgb, var(--color-electric-blue) 30%, transparent);
+  }
+
+  .btn-electric:hover::before {
+    left: 100%;
+  }
+
+  .btn-electric:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-electric-md), 0 0 15px color-mix(in srgb, var(--color-electric-blue) 25%, transparent);
+  }
+
+  /* 幽灵电力按钮 - Ghost Electric Button */
+  .btn-ghost-electric {
+    border: 2px solid var(--color-electric-blue);
+    color: var(--color-electric-blue);
+    background: color-mix(in srgb, var(--color-electric-blue) 5%, transparent);
+    backdrop-filter: blur(8px);
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    transition: var(--transition-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-ghost-electric::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-electric-blue) 0%, var(--color-electric-cyan) 100%);
+    opacity: 0;
+    transition: var(--transition-normal);
+  }
+
+  .btn-ghost-electric:hover {
+    color: var(--color-background);
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px color-mix(in srgb, var(--color-electric-blue) 40%, transparent);
+  }
+
+  .btn-ghost-electric:hover::before {
+    opacity: 1;
+  }
+
+  .btn-ghost-electric > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 危险按钮 - Danger Button */
+  .btn-danger {
+    background: linear-gradient(135deg, var(--color-electric-red) 0%, var(--color-status-error) 100%);
+    color: white;
+    font-weight: 600;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    border: none;
+    transition: var(--transition-bounce);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-electric-red) 30%, transparent);
+  }
+
+  .btn-danger:hover {
+    background: linear-gradient(135deg, var(--color-status-error) 0%, var(--color-electric-red) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-electric-red) 40%, transparent);
+  }
+
+  /* 按钮尺寸变体 - Button Size Variants */
+  .button-xs {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    min-height: 1.5rem;
+  }
+
+  .button-sm {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    min-height: 2rem;
+  }
+
+  .button-md {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
+    min-height: 2.5rem;
+  }
+
+  .button-lg {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    font-size: var(--font-size-lg);
+    min-height: 3rem;
+  }
+
+  .button-xl {
+    padding: var(--spacing-xl) var(--spacing-2xl);
+    font-size: var(--font-size-xl);
+    min-height: 3.5rem;
+  }
+
+  /* ==========================================
+     电力工业级卡片系统 (Electric Industrial Card System)
+     ========================================== */
+
+  /* 标准电力卡片 - Standard Electric Card */
+  .card-electric {
+    background: color-mix(in srgb, var(--color-background-card) 80%, transparent);
+    backdrop-filter: blur(12px);
+    border: 1px solid color-mix(in srgb, var(--color-electric-blue) 20%, transparent);
+    border-radius: var(--radius-xl);
+    transition: var(--transition-bounce);
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-electric::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, 
+      transparent, 
+      var(--color-electric-blue), 
+      var(--color-electric-cyan), 
+      var(--color-electric-blue), 
+      transparent);
+    opacity: 0.6;
+  }
+
+  .card-electric:hover {
+    border-color: color-mix(in srgb, var(--color-electric-blue) 40%, transparent);
+    box-shadow: var(--shadow-electric-md), var(--shadow-card);
+    transform: translateY(-4px);
+  }
+
+  .card-electric:hover::before {
+    opacity: 1;
+    background: linear-gradient(90deg, 
+      transparent, 
+      var(--color-electric-cyan), 
+      var(--color-electric-green), 
+      var(--color-electric-cyan), 
+      transparent);
+  }
+
+  /* 数据中心专业卡片 - Data Center Professional Card */
+  .data-center-card {
+    background: linear-gradient(135deg, 
+      color-mix(in srgb, var(--color-background) 95%, var(--color-electric-blue) 5%) 0%, 
+      color-mix(in srgb, var(--color-background-card) 95%, var(--color-electric-cyan) 5%) 100%);
+    border: 2px solid color-mix(in srgb, var(--color-electric-blue) 30%, transparent);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(20px);
+    box-shadow: 
+      var(--shadow-card), 
+      inset 0 1px 0 color-mix(in srgb, white 10%, transparent),
+      0 0 40px color-mix(in srgb, var(--color-electric-blue) 10%, transparent);
+    transition: var(--transition-bounce);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .data-center-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      linear-gradient(45deg, transparent 49%, color-mix(in srgb, var(--color-electric-blue) 5%, transparent) 50%, transparent 51%),
+      linear-gradient(-45deg, transparent 49%, color-mix(in srgb, var(--color-electric-cyan) 3%, transparent) 50%, transparent 51%);
+    pointer-events: none;
+    opacity: 0;
+    transition: var(--transition-slow);
+  }
+
+  .data-center-card:hover {
+    border-color: color-mix(in srgb, var(--color-electric-blue) 60%, transparent);
+    box-shadow: 
+      var(--shadow-electric-lg), 
+      var(--shadow-card), 
+      inset 0 1px 0 color-mix(in srgb, white 15%, transparent),
+      0 0 60px color-mix(in srgb, var(--color-electric-blue) 15%, transparent);
+    transform: translateY(-8px);
+  }
+
+  .data-center-card:hover::before {
+    opacity: 1;
+  }
+
+  /* 监控屏幕样式 - Monitor Screen Style */
+  .monitor-screen {
+    background: 
+      radial-gradient(circle at center, var(--color-background-card) 0%, var(--color-background) 100%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        color-mix(in srgb, var(--color-electric-green) 2%, transparent) 2px,
+        color-mix(in srgb, var(--color-electric-green) 2%, transparent) 4px
+      );
+    border: 2px solid color-mix(in srgb, var(--color-electric-green) 40%, transparent);
+    border-radius: var(--radius-xl);
+    box-shadow: 
+      inset 0 0 100px color-mix(in srgb, var(--color-electric-green) 5%, transparent),
+      0 0 50px color-mix(in srgb, var(--color-electric-green) 20%, transparent);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .monitor-screen::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-electric-green) 1%, transparent) 0%,
+      transparent 50%,
+      color-mix(in srgb, var(--color-electric-green) 1%, transparent) 100%
+    );
+    pointer-events: none;
+    animation: var(--animate-scanline);
+  }
+
+  /* 卡片内容区域 - Card Content Areas */
+  .card-content-standard {
+    padding: var(--spacing-xl);
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-header-standard {
+    padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg) var(--spacing-xl);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-footer-standard {
+    padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-xl) var(--spacing-xl);
+    border-top: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ==========================================
+     状态指示器系统 (Status Indicator System)
+     ========================================== */
+
+
+  /* 电力徽章 - Electric Badge */
+  .badge-electric {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-electric-blue), var(--color-electric-cyan));
+    color: var(--color-background);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--color-electric-blue) 30%, transparent);
+  }
+
+  /* 成功状态徽章 - Success Status Badge */
+  .badge-success {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-status-success) 20%, transparent);
+    color: var(--color-status-success);
+    border: 1px solid color-mix(in srgb, var(--color-status-success) 30%, transparent);
+  }
+
+  .badge-success:hover {
+    background: color-mix(in srgb, var(--color-status-success) 30%, transparent);
+    border-color: var(--color-status-success);
+  }
+
+  /* 警告状态徽章 - Warning Status Badge */
+  .badge-warning {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-status-warning) 20%, transparent);
+    color: var(--color-status-warning);
+    border: 1px solid color-mix(in srgb, var(--color-status-warning) 30%, transparent);
+  }
+
+  .badge-warning:hover {
+    background: color-mix(in srgb, var(--color-status-warning) 30%, transparent);
+    border-color: var(--color-status-warning);
+  }
+
+  /* 错误状态徽章 - Error Status Badge */
+  .badge-error {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-status-error) 20%, transparent);
+    color: var(--color-status-error);
+    border: 1px solid color-mix(in srgb, var(--color-status-error) 30%, transparent);
+  }
+
+  .badge-error:hover {
+    background: color-mix(in srgb, var(--color-status-error) 30%, transparent);
+    border-color: var(--color-status-error);
+  }
+
+  /* 中性徽章 - Neutral Badge */
+  .badge-neutral {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-foreground-muted) 20%, transparent);
+    color: var(--color-foreground-muted);
+    border: 1px solid color-mix(in srgb, var(--color-foreground-muted) 30%, transparent);
+  }
+
+  .badge-neutral:hover {
+    background: color-mix(in srgb, var(--color-foreground-muted) 30%, transparent);
+    border-color: var(--color-foreground-muted);
+  }
+
+  /* 状态点指示器 - Status Dot Indicator */
+  .status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    display: inline-block;
+    position: relative;
+  }
+
+  .status-dot::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: var(--radius-full);
+    animation: var(--animate-status-pulse);
+  }
+
+  .status-dot-online {
+    background: var(--color-status-success);
+  }
+
+  .status-dot-online::after {
+    background: color-mix(in srgb, var(--color-status-success) 30%, transparent);
+  }
+
+  .status-dot-offline {
+    background: var(--color-foreground-muted);
+  }
+
+  .status-dot-offline::after {
+    background: color-mix(in srgb, var(--color-foreground-muted) 30%, transparent);
+  }
+
+  .status-dot-warning {
+    background: var(--color-status-warning);
+  }
+
+  .status-dot-warning::after {
+    background: color-mix(in srgb, var(--color-status-warning) 30%, transparent);
+  }
+
+  .status-dot-error {
+    background: var(--color-status-error);
+  }
+
+  .status-dot-error::after {
+    background: color-mix(in srgb, var(--color-status-error) 30%, transparent);
+  }
+
+  /* ==========================================
+     进度指示器系统 (Progress Indicator System)
+     ========================================== */
+
+  /* 电力进度条 - Electric Progress Bar */
+  .progress-container {
+    width: 100%;
+    height: 0.75rem;
+    background: color-mix(in srgb, var(--color-background-tertiary) 80%, transparent);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 2px 4px color-mix(in srgb, var(--color-background) 50%, transparent);
+  }
+
+  .progress-bar {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: var(--transition-slow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-electric {
+    background: linear-gradient(90deg, var(--color-electric-blue), var(--color-electric-cyan));
+    box-shadow: 0 0 10px color-mix(in srgb, var(--color-electric-blue) 50%, transparent);
+  }
+
+  .progress-electric::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 2rem;
+    background: linear-gradient(90deg, 
+      color-mix(in srgb, white 40%, transparent), 
+      transparent);
+    animation: var(--animate-data-flow);
+  }
+
+  .progress-success {
+    background: linear-gradient(90deg, var(--color-status-success), color-mix(in srgb, var(--color-status-success) 80%, var(--color-electric-green) 20%));
+  }
+
+  .progress-warning {
+    background: linear-gradient(90deg, var(--color-status-warning), color-mix(in srgb, var(--color-status-warning) 80%, var(--color-electric-yellow) 20%));
+  }
+
+  .progress-error {
+    background: linear-gradient(90deg, var(--color-status-error), var(--color-electric-red));
+  }
+
+  /* 圆形进度指示器 - Circular Progress Indicator */
+  .circular-progress {
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-full);
+    background: conic-gradient(
+      from 0deg,
+      var(--color-electric-blue) 0%,
+      var(--color-electric-cyan) var(--progress-value, 25%),
+      color-mix(in srgb, var(--color-background-tertiary) 40%, transparent) var(--progress-value, 25%)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .circular-progress::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    background: var(--color-background-card);
+    border-radius: var(--radius-full);
+  }
+
+  .circular-progress-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: var(--color-foreground);
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+  }
+}

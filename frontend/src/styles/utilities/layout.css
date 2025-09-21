@@ -1,0 +1,345 @@
+/* 专业布局工具类 (Professional Layout Utilities) */
+@layer utilities {
+  /* ==========================================
+     响应式网格系统 (Responsive Grid System)
+     ========================================== */
+  
+  .grid-industrial {
+    display: grid;
+    gap: var(--spacing-lg);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  
+  .grid-dashboard {
+    display: grid;
+    gap: var(--spacing-xl);
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 100vh;
+  }
+  
+  @media (max-width: 768px) {
+    .grid-dashboard {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto 1fr;
+    }
+  }
+  
+  .grid-monitor {
+    display: grid;
+    gap: var(--spacing-lg);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-auto-rows: minmax(200px, auto);
+  }
+  
+  /* ==========================================
+     专业容器系统 (Professional Container System)
+     ========================================== */
+  
+  .container-dashboard {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+  }
+  
+  .container-monitor {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .container-control {
+    background: linear-gradient(135deg, 
+      var(--color-background-card) 0%, 
+      color-mix(in srgb, var(--color-background-card) 95%, var(--color-electric-blue) 5%) 100%);
+    border: 1px solid color-mix(in srgb, var(--color-border) 80%, var(--color-electric-blue) 20%);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* ==========================================
+     弹性布局系统 (Flexible Layout System)
+     ========================================== */
+  
+  .flex-dashboard {
+    display: flex;
+    gap: var(--spacing-lg);
+    align-items: stretch;
+  }
+  
+  .flex-monitor {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    height: 100%;
+  }
+  
+  .flex-controls {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  
+  .flex-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-lg);
+  }
+  
+  .flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .flex-start {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  .flex-end {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--spacing-md);
+  }
+  
+  .flex-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+  
+  .flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+  }
+  
+  /* ==========================================
+     专业间距系统 (Professional Spacing System)
+     ========================================== */
+  
+  .space-dashboard {
+    padding: var(--spacing-xl);
+  }
+  
+  .space-card {
+    padding: var(--spacing-lg);
+  }
+  
+  .space-compact {
+    padding: var(--spacing-md);
+  }
+  
+  .space-tight {
+    padding: var(--spacing-sm);
+  }
+  
+  .gap-dashboard {
+    gap: var(--spacing-xl);
+  }
+  
+  .gap-monitor {
+    gap: var(--spacing-lg);
+  }
+  
+  .gap-controls {
+    gap: var(--spacing-md);
+  }
+  
+  .gap-tight {
+    gap: var(--spacing-sm);
+  }
+  
+  .gap-minimal {
+    gap: var(--spacing-xs);
+  }
+  
+  /* ==========================================
+     专业定位系统 (Professional Positioning System)
+     ========================================== */
+  
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background: color-mix(in srgb, var(--color-background) 95%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+  }
+  
+  .fixed-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: var(--z-fixed);
+    background: var(--color-background-secondary);
+    border-right: 1px solid var(--color-border);
+  }
+  
+  .absolute-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .relative-container {
+    position: relative;
+  }
+  
+  /* ==========================================
+     专业显示控制 (Professional Display Control)
+     ========================================== */
+  
+  .show-desktop {
+    display: block;
+  }
+  
+  .show-tablet {
+    display: none;
+  }
+  
+  .show-mobile {
+    display: none;
+  }
+  
+  @media (max-width: 1024px) {
+    .show-desktop {
+      display: none;
+    }
+    .show-tablet {
+      display: block;
+    }
+    .show-mobile {
+      display: none;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .show-desktop {
+      display: none;
+    }
+    .show-tablet {
+      display: none;
+    }
+    .show-mobile {
+      display: block;
+    }
+  }
+  
+  .hide-desktop {
+    display: none;
+  }
+  
+  .hide-tablet {
+    display: block;
+  }
+  
+  .hide-mobile {
+    display: block;
+  }
+  
+  @media (max-width: 1024px) {
+    .hide-desktop {
+      display: block;
+    }
+    .hide-tablet {
+      display: none;
+    }
+    .hide-mobile {
+      display: block;
+    }
+  }
+  
+  @media (max-width: 640px) {
+    .hide-desktop {
+      display: block;
+    }
+    .hide-tablet {
+      display: block;
+    }
+    .hide-mobile {
+      display: none;
+    }
+  }
+  
+  /* ==========================================
+     专业滚动控制 (Professional Scroll Control)
+     ========================================== */
+  
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+  
+  .scroll-hidden {
+    overflow: hidden;
+  }
+  
+  .scroll-auto {
+    overflow: auto;
+  }
+  
+  .scroll-x-hidden {
+    overflow-x: hidden;
+  }
+  
+  .scroll-y-hidden {
+    overflow-y: hidden;
+  }
+  
+  .scroll-x-auto {
+    overflow-x: auto;
+  }
+  
+  .scroll-y-auto {
+    overflow-y: auto;
+  }
+  
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-electric-blue) 40%, transparent) 
+                     color-mix(in srgb, var(--color-background-tertiary) 60%, transparent);
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: color-mix(in srgb, var(--color-background-tertiary) 60%, transparent);
+    border-radius: var(--radius-full);
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, 
+      var(--color-electric-blue), 
+      var(--color-electric-cyan));
+    border-radius: var(--radius-full);
+    box-shadow: 0 0 5px color-mix(in srgb, var(--color-electric-blue) 50%, transparent);
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, 
+      var(--color-electric-cyan), 
+      var(--color-electric-blue));
+    box-shadow: 0 0 10px color-mix(in srgb, var(--color-electric-cyan) 60%, transparent);
+  }
+}

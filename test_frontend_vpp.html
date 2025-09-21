@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend VPP API 测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background: #d4edda; border-color: #c3e6cb; color: #155724; }
+        .error { background: #f8d7da; border-color: #f5c6cb; color: #721c24; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Frontend VPP API 测试</h1>
+    <button onclick="testWithToken()">使用Token测试</button>
+    <button onclick="testWithoutToken()">不使用Token测试</button>
+    <button onclick="testDirect()">直接fetch测试</button>
+    <div id="results"></div>
+
+    <script>
+        async function testWithToken() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<div class="result">正在测试带Token的请求...</div>';
+            
+            try {
+                // 模拟前端的apiAuthFetch行为
+                const token = 'fake-token-for-testing';
+                const response = await fetch('http://localhost:8000/api/vpp/virtual-power-plants', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                resultsDiv.innerHTML = `
+                    <div class="result success">
+                        <h3>✅ 带Token请求成功！</h3>
+                        <p>找到 ${data.data.length} 个虚拟电厂</p>
+                        <pre>${JSON.stringify(data.data[0], null, 2)}</pre>
+                    </div>
+                `;
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ 带Token请求失败</h3>
+                        <p>错误: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function testWithoutToken() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<div class="result">正在测试不带Token的请求...</div>';
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/vpp/virtual-power-plants', {
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                resultsDiv.innerHTML = `
+                    <div class="result success">
+                        <h3>✅ 不带Token请求成功！</h3>
+                        <p>找到 ${data.data.length} 个虚拟电厂</p>
+                        <pre>${JSON.stringify(data.data[0], null, 2)}</pre>
+                    </div>
+                `;
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ 不带Token请求失败</h3>
+                        <p>错误: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function testDirect() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<div class="result">正在测试直接fetch请求...</div>';
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/vpp/virtual-power-plants');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                resultsDiv.innerHTML = `
+                    <div class="result success">
+                        <h3>✅ 直接fetch成功！</h3>
+                        <p>找到 ${data.data.length} 个虚拟电厂</p>
+                        <pre>${JSON.stringify(data.data[0], null, 2)}</pre>
+                    </div>
+                `;
+            } catch (error) {
+                resultsDiv.innerHTML = `
+                    <div class="result error">
+                        <h3>❌ 直接fetch失败</h3>
+                        <p>错误: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

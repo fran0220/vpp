@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VPP API 测试</title>
+</head>
+<body>
+    <h1>虚拟电厂API测试</h1>
+    <button onclick="testVPPAPI()">测试VPP API</button>
+    <div id="result"></div>
+
+    <script>
+        async function testVPPAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '正在测试...';
+            
+            try {
+                // 测试不带认证的API调用
+                const response = await fetch('http://localhost:8000/api/vpp/virtual-power-plants');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                resultDiv.innerHTML = `
+                    <h2>API调用成功！</h2>
+                    <p>找到 ${data.data.length} 个虚拟电厂</p>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <h2>API调用失败</h2>
+                    <p style="color: red;">错误: ${error.message}</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

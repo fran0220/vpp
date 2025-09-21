@@ -1,0 +1,47 @@
+[Unit]
+Description=PowerTrading Virtual Power Plant Data Generator
+Documentation=https://github.com/powertrading/vpp-system
+After=network.target postgresql.service influxdb.service redis.service
+Wants=postgresql.service influxdb.service redis.service
+
+[Service]
+Type=simple
+User=powertrading
+Group=powertrading
+WorkingDirectory=/opt/powertrading/backend
+ExecStart=/usr/bin/python3 /opt/powertrading/backend/data_generator_daemon.py
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -TERM $MAINPID
+
+# 重启策略
+Restart=always
+RestartSec=10
+StartLimitInterval=60
+StartLimitBurst=3
+
+# 环境变量
+Environment=PYTHONPATH=/opt/powertrading/backend
+Environment=PYTHONUNBUFFERED=1
+
+# 日志配置
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=powertrading-data-generator
+
+# 安全配置
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/powertrading /var/run
+
+# 资源限制
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# 超时配置
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

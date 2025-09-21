@@ -1,0 +1,166 @@
+/* 页面布局组件样式 */
+
+@layer components {
+  /* 页面容器 */
+  .page-container {
+    @apply min-h-screen bg-background text-foreground;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(136, 68, 255, 0.1) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* 页面标题区域 */
+  .page-header {
+    @apply mb-6;
+  }
+
+  .page-title {
+    @apply text-3xl font-bold bg-gradient-to-r from-electric-blue to-electric-cyan bg-clip-text text-transparent;
+  }
+
+  .page-subtitle {
+    @apply text-foreground-secondary mt-2;
+  }
+
+  /* 内容区域 */
+  .page-content {
+    @apply p-6 space-y-6;
+  }
+
+  /* 卡片布局 */
+  .card-grid {
+    @apply grid gap-6;
+  }
+
+  .card-grid-1 {
+    @apply grid-cols-1;
+  }
+
+  .card-grid-2 {
+    @apply grid-cols-1 lg:grid-cols-2;
+  }
+
+  .card-grid-3 {
+    @apply grid-cols-1 md:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .card-grid-4 {
+    @apply grid-cols-1 md:grid-cols-2 lg:grid-cols-4;
+  }
+
+  /* 侧边栏布局 */
+  .sidebar-layout {
+    @apply flex min-h-screen;
+  }
+
+  .sidebar {
+    @apply w-64 bg-background-secondary border-r border-border;
+  }
+
+  .main-content {
+    @apply flex-1 overflow-hidden;
+  }
+
+  /* 响应式容器 */
+  .container-responsive {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-section {
+    @apply py-16;
+  }
+
+  .container-narrow {
+    @apply max-w-2xl mx-auto;
+  }
+
+  /* 响应式布局工具 */
+  .responsive-flex-col {
+    @apply flex flex-col sm:flex-row;
+  }
+
+  .interactive-hover {
+    @apply hover:transform hover:-translate-y-1 transition-all duration-300;
+  }
+
+  /* 分割线 */
+  .divider {
+    @apply border-t border-border my-6;
+  }
+
+  .divider-vertical {
+    @apply border-l border-border mx-6;
+  }
+
+  /* 状态指示器 */
+  .status-indicator {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .status-online {
+    @apply bg-status-success/20 text-status-success;
+  }
+
+  .status-offline {
+    @apply bg-status-error/20 text-status-error;
+  }
+
+  .status-warning {
+    @apply bg-status-warning/20 text-status-warning;
+  }
+
+  .status-info {
+    @apply bg-status-info/20 text-status-info;
+  }
+
+  /* 加载状态 */
+  .loading-container {
+    @apply flex items-center justify-center p-8;
+  }
+
+  .loading-spinner {
+    @apply animate-spin rounded-full h-8 w-8 border-b-2 border-electric-blue;
+  }
+
+  /* 空状态 */
+  .empty-state {
+    @apply flex flex-col items-center justify-center p-12 text-center;
+  }
+
+  .empty-state-icon {
+    @apply w-16 h-16 text-foreground-muted mb-4;
+  }
+
+  .empty-state-title {
+    @apply text-lg font-medium text-foreground mb-2;
+  }
+
+  .empty-state-description {
+    @apply text-foreground-muted;
+  }
+
+  /* 移动端优化 */
+  @media (max-width: 768px) {
+    .page-container {
+      background-attachment: scroll;
+    }
+
+    .page-content {
+      @apply p-4 space-y-4;
+    }
+
+    .page-title {
+      @apply text-2xl;
+    }
+
+    .card-grid {
+      @apply gap-4;
+    }
+
+    .sidebar {
+      @apply w-full;
+    }
+  }
+}

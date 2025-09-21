@@ -1,0 +1,241 @@
+/* 组件样式库入口文件 */
+
+/* 导入所有组件样式 */
+@import './layout.css';
+@import './forms.css';
+@import './navigation.css';
+@import './charts.css';
+@import './feedback.css';
+
+/* 导入工具类 */
+@import '../utilities/design-tokens.css';
+@import '../utilities/animations.css';
+@import '../utilities/spacing.css';
+@import '../utilities/typography.css';
+
+/* 通用组件样式 */
+
+/* 按钮组件扩展 */
+.btn-electric {
+  @apply bg-gradient-to-r from-electric-blue to-electric-cyan text-background font-semibold;
+  @apply hover:from-electric-cyan hover:to-electric-blue shadow-lg hover:shadow-electric-md;
+  @apply transition-all duration-300 transform hover:-translate-y-0.5;
+}
+
+.btn-power {
+  @apply bg-gradient-to-r from-electric-green to-electric-cyan text-background font-semibold;
+  @apply hover:from-electric-cyan hover:to-electric-green shadow-lg hover:shadow-glow;
+  @apply transition-all duration-300 transform hover:-translate-y-0.5;
+}
+
+.btn-danger {
+  @apply bg-gradient-to-r from-electric-red to-electric-orange text-foreground font-semibold;
+  @apply hover:from-electric-orange hover:to-electric-red shadow-lg hover:shadow-red-500/25;
+  @apply transition-all duration-300 transform hover:-translate-y-0.5;
+}
+
+.btn-ghost-electric {
+  @apply border border-electric-blue text-electric-blue bg-transparent;
+  @apply hover:bg-electric-blue hover:text-background;
+  @apply transition-all duration-300;
+}
+
+/* 卡片组件扩展 */
+.card-electric {
+  @apply bg-background-card border border-electric-blue/30 shadow-electric-md;
+  @apply hover:border-electric-blue hover:shadow-electric-lg;
+  @apply transition-all duration-300 transform hover:-translate-y-1;
+}
+
+.card-glow {
+  @apply bg-background-card border border-border shadow-glow;
+  @apply hover:shadow-electric-lg;
+  @apply transition-all duration-300;
+}
+
+.card-gradient {
+  @apply bg-gradient-to-br from-background-card to-background-tertiary;
+  @apply border border-border shadow-card;
+  @apply hover:shadow-electric-md;
+  @apply transition-all duration-300;
+}
+
+/* 徽章组件 */
+.badge-electric {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  @apply bg-electric-blue/20 text-electric-blue border border-electric-blue/30;
+}
+
+.badge-success {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  @apply bg-status-success/20 text-status-success border border-status-success/30;
+}
+
+.badge-warning {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  @apply bg-status-warning/20 text-status-warning border border-status-warning/30;
+}
+
+.badge-error {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  @apply bg-status-error/20 text-status-error border border-status-error/30;
+}
+
+/* 进度条组件 */
+.progress-container {
+  @apply w-full bg-background-tertiary rounded-full h-2;
+}
+
+.progress-bar {
+  @apply h-2 rounded-full transition-all duration-300;
+}
+
+.progress-electric {
+  @apply bg-gradient-to-r from-electric-blue to-electric-cyan;
+}
+
+.progress-success {
+  @apply bg-gradient-to-r from-status-success to-electric-green;
+}
+
+.progress-warning {
+  @apply bg-gradient-to-r from-status-warning to-electric-orange;
+}
+
+.progress-error {
+  @apply bg-gradient-to-r from-status-error to-electric-red;
+}
+
+/* 分隔符组件 */
+.separator-electric {
+  @apply border-t border-electric-blue/30;
+}
+
+.separator-glow {
+  @apply border-t border-electric-blue shadow-glow;
+}
+
+/* 工具提示 */
+.tooltip {
+  @apply absolute z-50 px-2 py-1 text-xs text-foreground bg-background-card border border-border rounded shadow-lg;
+  @apply opacity-0 invisible transition-all duration-200;
+}
+
+.tooltip-show {
+  @apply opacity-100 visible;
+}
+
+/* 模态框 */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/50 z-40 flex items-center justify-center;
+  @apply opacity-0 invisible transition-all duration-300;
+}
+
+.modal-overlay-show {
+  @apply opacity-100 visible;
+}
+
+.modal-content {
+  @apply bg-background-card border border-border rounded-lg shadow-xl max-w-md w-full mx-4;
+  @apply transform scale-95 transition-transform duration-300;
+}
+
+.modal-overlay-show .modal-content {
+  @apply transform scale-100;
+}
+
+/* 通知组件 */
+.notification {
+  @apply fixed top-4 right-4 z-50 max-w-sm w-full;
+  @apply bg-background-card border border-border rounded-lg shadow-lg p-4;
+  @apply transform translate-x-full transition-transform duration-300;
+}
+
+.notification-show {
+  @apply transform translate-x-0;
+}
+
+.notification-success {
+  @apply border-status-success;
+}
+
+.notification-warning {
+  @apply border-status-warning;
+}
+
+.notification-error {
+  @apply border-status-error;
+}
+
+.notification-info {
+  @apply border-status-info;
+}
+
+/* 数据表格 */
+.table-container {
+  @apply overflow-x-auto border border-border rounded-lg;
+}
+
+.table-electric {
+  @apply w-full text-sm text-left text-foreground;
+}
+
+.table-header {
+  @apply text-xs text-foreground-muted uppercase tracking-wider bg-background-secondary;
+}
+
+.table-header th {
+  @apply px-6 py-3 font-medium;
+}
+
+.table-row {
+  @apply bg-background-card border-b border-border hover:bg-background-hover transition-colors;
+}
+
+.table-cell {
+  @apply px-6 py-4;
+}
+
+/* 加载骨架屏 */
+.skeleton {
+  @apply animate-pulse bg-background-tertiary rounded;
+}
+
+.skeleton-text {
+  @apply h-4 bg-background-tertiary rounded;
+}
+
+.skeleton-avatar {
+  @apply h-10 w-10 bg-background-tertiary rounded-full;
+}
+
+.skeleton-button {
+  @apply h-10 w-24 bg-background-tertiary rounded;
+}
+
+/* 响应式工具类 */
+.mobile-only {
+  @apply block md:hidden;
+}
+
+.desktop-only {
+  @apply hidden md:block;
+}
+
+.tablet-only {
+  @apply hidden md:block lg:hidden;
+}
+
+/* 可访问性工具类 */
+.sr-only {
+  @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+}
+
+.focus-visible-ring {
+  outline: none;
+  &:focus-visible {
+    box-shadow:
+      0 0 0 var(--ring-offset, 2px) var(--surface-background),
+      0 0 0 calc(var(--ring-offset, 2px) + var(--ring-width, 2px)) var(--ring-color, var(--color-electric-blue));
+  }
+}
